@@ -1,19 +1,20 @@
 # DaySchedule
 
-Self-hosted daily planner, shared calendar, habit & streak tracker with real-time sync. Built with **Node.js**, **vanilla JS**, and a dual **SQLite / MongoDB** storage layer (single dependency: `mongodb`).
+A self-hosted planner for one person, a couple, a family or a team: shared calendars, daily routines, streaks and important dates, synced live between devices.
+
+![DaySchedule, day view](docs/screenshot.png)
 
 ## Features
 
-- **Calendar (`Today` / `Week` / `Month`)** — one-time & recurring tasks, quick-add, colors, notes, and `Ctrl+K` instant search.
-- **Shared Calendars** — Personal, Couple, Family & Team spaces with 12-char invite codes, task assignees, and live SSE sync.
-- **Daily Routines & Streak Counters** — 7-day check-ins, 14 milestone badges, and downloadable PNG certificates.
-- **Important Dates & Yearly Summary** — countdowns, 12-month bar chart, daily activity heatmap, and routine consistency stats.
-- **Backup & Demo Mode** — one-click JSON export/import and removable sample data.
-- **Responsive UI** — light/dark themes, desktop sidebar, and mobile bottom navigation.
+- Day, week and month views with recurring tasks, quick add and search (`Ctrl+K`)
+- Shared calendars with invite codes, task assignment and live sync
+- Daily routines, streak counters with milestones, and a yearly summary
+- Birthdays and anniversaries with countdowns
+- JSON backup and restore, light and dark theme, mobile layout
 
-## Quick Start
+## Quick start
 
-Requires **Node.js `>= 22.5.0`**.
+Requires Node.js 22.13 or newer.
 
 ```bash
 git clone https://github.com/kkamilll/DaySchedule.git
@@ -22,26 +23,34 @@ npm install
 npm start
 ```
 
-Open `http://localhost:3000` and create an account. Without `MONGO_URI`, data is stored locally in `dayschedule.db` (SQLite).
+Open http://localhost:3000 and create an account. Data is stored in a local SQLite file.
 
-## Deployment (Render + MongoDB Atlas)
+| Command | Purpose |
+| --- | --- |
+| `npm test` | Run the API and security tests |
+| `npm run reset-password -- user@example.com` | Set a new random password for an account |
 
-1. Create a free **M0** cluster on [MongoDB Atlas](https://www.mongodb.com/atlas) and copy its connection string (`mongodb+srv://.../dayschedule?...`).
-2. Deploy this repo on [Render](https://render.com) (uses `render.yaml`) and set `MONGO_URI` in **Environment**.
-3. *(Optional)* Set `DISABLE_REGISTRATION=true` after creating your accounts to block public signups.
+## Configuration
+
+Set these as environment variables or in a `.env` file (see `.env.example`).
 
 | Variable | Default | Description |
 | --- | --- | --- |
 | `PORT` | `3000` | HTTP port |
-| `HOST` | `0.0.0.0` | Bind address |
-| `MONGO_URI` | *(empty)* | MongoDB connection string (falls back to SQLite if empty) |
-| `DB_PATH` | `./dayschedule.db` | Local SQLite path |
-| `DISABLE_REGISTRATION` | `false` | Set `true` to disable new signups |
+| `HOST` | `127.0.0.1` | Use `0.0.0.0` to accept connections from other devices (default when `NODE_ENV=production`) |
+| `MONGO_URI` | empty | MongoDB connection string; SQLite is used when empty |
+| `DB_PATH` | `./dayschedule.db` | SQLite file |
+| `DISABLE_REGISTRATION` | `false` | `true` blocks new accounts |
+| `CLIENT_IP_HEADER` | empty | Header in which your proxy passes the visitor's IP, used for rate limiting |
+
+## Deployment
+
+The app needs a Node.js server, so static hosts such as GitHub Pages cannot run it. `render.yaml` is ready for [Render](https://render.com) with a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster: connect the repository and set `MONGO_URI`.
 
 ## Security
 
-`scrypt` password hashing with per-user salt, server-side SHA-256 session tokens (`HttpOnly; SameSite=Lax; Secure`), strict per-calendar RBAC (`404` for non-members), CSRF origin checks, XSS escaping, rate limiting, and `CSP` / `HSTS` headers.
+Passwords are hashed with scrypt and session tokens are stored only as hashes. Every calendar request is checked for membership. Requests are rate limited and origin checked, and a strict Content Security Policy is enforced. Please report vulnerabilities privately through GitHub Security Advisories.
 
-## License
+## Author and license
 
-Released under the [MIT License](https://github.com/kkamilll/DaySchedule/blob/main/LICENSE). Author: [Kamil](https://github.com/kkamilll).
+Created by [Kamil](https://github.com/kkamilll). Released under the [MIT License](LICENSE). The bundled Schibsted Grotesk font is licensed under the [SIL Open Font License](public/fonts/OFL.txt).

@@ -1,4 +1,4 @@
-dconst fs = require('fs');
+const fs = require('fs');
 const path = require('path');
 
 const VALID_SPACE_TYPES = new Set(['personal', 'couple', 'family', 'team']);
@@ -12,6 +12,8 @@ function parseJsonArray(raw) {
     return [];
   }
 }
+
+const conflict = () => Object.assign(new Error('An account with this email already exists'), { status: 409 });
 
 function createSqliteStore(dbPath) {
   const { DatabaseSync } = require('node:sqlite');
@@ -165,6 +167,27 @@ function createSqliteStore(dbPath) {
     };
   }
 
+  function transaction(fn) {
+    db.exec('BEGIN');
+    try {
+      const out = fn();
+      db.exec('COMMIT');
+      return out;
+    } catch (err) {
+      db.exec('ROLLBACK');
+      throw err;
+    }
+  }
+
+  function removeSpace(spaceId) {
+    db.prepare('DELETE FROM item_completions WHERE item_id IN (SELECT id FROM items WHERE space_id = ?)').run(spaceId);
+    db.prepare('DELETE FROM routine_logs WHERE routine_id IN (SELECT id FROM routines WHERE space_id = ?)').run(spaceId);
+    for (const table of ['items', 'dates', 'habits', 'routines', 'space_members']) {
+      db.prepare(`DELETE FROM ${table} WHERE space_id = ?`).run(spaceId);
+    }
+    db.prepare('DELETE FROM spaces WHERE id = ?').run(spaceId);
+  }
+
   return {
     kind: 'sqlite',
     async close() {
@@ -172,9 +195,6 @@ function createSqliteStore(dbPath) {
     },
 
     // Users & Sessions
-    async countUsers() {
-      return Number(db.prepare('SELECT COUNT(*) as c FROM users').get().c);
-    },
     async getUserByEmail(email) {
       return db.prepare('SELECT id, name, email, password_hash FROM users WHERE email = ?').get(email) || null;
     },
@@ -185,10 +205,24 @@ function createSqliteStore(dbPath) {
       db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(passwordHash, userId);
     },
     async createUser({ name, email, passwordHash, createdAt }) {
-      const ins = db
-        .prepare('INSERT INTO users(name, email, password_hash, created_at) VALUES (?, ?, ?, ?)')
-        .run(name, email, passwordHash, createdAt);
-      return { id: Number(ins.lastInsertRowid), name, email };
+      try {
+        const ins = db
+          .prepare('INSERT INTO users(name, email, password_hash, created_at) VALUES (?, ?, ?, ?)')
+          .run(name, email, passwordHash, createdAt);
+        return { id: Number(ins.lastInsertRowid), name, email };
+      } catch (err) {
+        if (/UNIQUE constraint failed: users\.email/.test(err.message)) throw conflict();
+        throw err;
+      }
+    },
+    async deleteUser(userId) {
+      transaction(() => {
+        const owned = db.prepare("SELECT space_id FROM space_members WHERE user_id = ? AND role = 'owner'").all(userId);
+        for (const row of owned) removeSpace(row.space_id);
+        db.prepare('DELETE FROM space_members WHERE user_id = ?').run(userId);
+        db.prepare('DELETE FROM sessions WHERE user_id = ?').run(userId);
+        db.prepare('DELETE FROM users WHERE id = ?').run(userId);
+      });
     },
     async createSession({ tokenHash, userId, expiresAt, createdAt }) {
       db.prepare('INSERT INTO sessions(token_hash, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)')
@@ -216,15 +250,6 @@ function createSqliteStore(dbPath) {
     },
 
     // Spaces
-    async claimLegacyDefaultSpace(userId, inviteCode, now) {
-      const legacy = db.prepare("SELECT id FROM spaces WHERE id = 'default' AND owner_id IS NULL").get();
-      if (!legacy) return false;
-      db.prepare("UPDATE spaces SET owner_id = ?, invite_code = COALESCE(invite_code, ?) WHERE id = 'default'")
-        .run(userId, inviteCode);
-      db.prepare("INSERT OR IGNORE INTO space_members(space_id, user_id, role, joined_at) VALUES ('default', ?, 'owner', ?)")
-        .run(userId, now);
-      return true;
-    },
     async inviteCodeExists(code) {
       return Boolean(db.prepare('SELECT 1 FROM spaces WHERE invite_code = ?').get(code));
     },
@@ -238,6 +263,9 @@ function createSqliteStore(dbPath) {
     async addSpaceMember(spaceId, userId, role, joinedAt) {
       db.prepare('INSERT OR IGNORE INTO space_members(space_id, user_id, role, joined_at) VALUES (?, ?, ?, ?)')
         .run(spaceId, userId, role, joinedAt);
+    },
+    async countSpaceMembers(spaceId) {
+      return Number(db.prepare('SELECT COUNT(*) AS c FROM space_members WHERE space_id = ?').get(spaceId).c);
     },
     async listUserSpaces(userId) {
       const rows = db
@@ -277,16 +305,7 @@ function createSqliteStore(dbPath) {
       db.prepare('DELETE FROM space_members WHERE space_id = ? AND user_id = ?').run(spaceId, userId);
     },
     async deleteSpace(spaceId) {
-      const itemIds = db.prepare('SELECT id FROM items WHERE space_id = ?').all(spaceId).map((r) => r.id);
-      for (const id of itemIds) db.prepare('DELETE FROM item_completions WHERE item_id = ?').run(id);
-      const routineIds = db.prepare('SELECT id FROM routines WHERE space_id = ?').all(spaceId).map((r) => r.id);
-      for (const id of routineIds) db.prepare('DELETE FROM routine_logs WHERE routine_id = ?').run(id);
-      db.prepare('DELETE FROM items WHERE space_id = ?').run(spaceId);
-      db.prepare('DELETE FROM dates WHERE space_id = ?').run(spaceId);
-      db.prepare('DELETE FROM habits WHERE space_id = ?').run(spaceId);
-      db.prepare('DELETE FROM routines WHERE space_id = ?').run(spaceId);
-      db.prepare('DELETE FROM space_members WHERE space_id = ?').run(spaceId);
-      db.prepare('DELETE FROM spaces WHERE id = ?').run(spaceId);
+      transaction(() => removeSpace(spaceId));
     },
 
     // Items
@@ -309,8 +328,13 @@ function createSqliteStore(dbPath) {
         .all(spaceId, to);
 
       const compRows = db
-        .prepare('SELECT item_id, date FROM item_completions WHERE date >= ? AND date <= ?')
-        .all(from, to);
+        .prepare(
+          `SELECT c.item_id, c.date
+           FROM item_completions c
+           JOIN items i ON i.id = c.item_id
+           WHERE i.space_id = ? AND c.date >= ? AND c.date <= ?`
+        )
+        .all(spaceId, from, to);
       const completedSet = new Set(compRows.map((c) => `${c.item_id}:${c.date}`));
 
       return { singleRows, recurringRows, completedSet };
@@ -318,7 +342,7 @@ function createSqliteStore(dbPath) {
     async getAllItems(spaceId) {
       return db
         .prepare(
-          'SELECT id, date, title, time, color, notes, assignee, repeat, done, created_at FROM items WHERE space_id = ? LIMIT 500'
+          'SELECT id, date, title, time, color, notes, assignee, repeat, done, created_at FROM items WHERE space_id = ?'
         )
         .all(spaceId)
         .map((r) => ({ ...r, assignee: r.assignee || '', done: !!r.done }));
@@ -341,6 +365,17 @@ function createSqliteStore(dbPath) {
       } else {
         db.prepare('DELETE FROM item_completions WHERE item_id = ? AND date = ?').run(itemId, date);
       }
+    },
+    async listCompletions(spaceId) {
+      return db
+        .prepare('SELECT c.item_id, c.date FROM item_completions c JOIN items i ON i.id = c.item_id WHERE i.space_id = ?')
+        .all(spaceId);
+    },
+    async addCompletions(itemId, dates) {
+      transaction(() => {
+        const stmt = db.prepare('INSERT OR IGNORE INTO item_completions(item_id, date) VALUES (?, ?)');
+        for (const date of dates) stmt.run(itemId, date);
+      });
     },
     async updateItem(spaceId, id, { date, title, time, color, notes, assignee, repeat, done }) {
       db.prepare(
@@ -389,11 +424,11 @@ function createSqliteStore(dbPath) {
         .all(spaceId)
         .map(serializeHabit);
     },
-    async createHabit(spaceId, { id, name, icon, color, startDate, createdAt }) {
+    async createHabit(spaceId, { id, name, icon, color, startDate, resetHistory = [], createdAt }) {
       db.prepare(
         'INSERT INTO habits(id, space_id, name, icon, color, start_date, reset_history, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-      ).run(id, spaceId, name, icon, color, startDate, '[]', createdAt);
-      return { id, name, icon, color, startDate, resetHistory: [], created_at: createdAt };
+      ).run(id, spaceId, name, icon, color, startDate, JSON.stringify(resetHistory), createdAt);
+      return { id, name, icon, color, startDate, resetHistory, created_at: createdAt };
     },
     async getHabit(spaceId, id) {
       const r = db.prepare('SELECT * FROM habits WHERE id = ? AND space_id = ?').get(id, spaceId);
@@ -444,6 +479,12 @@ function createSqliteStore(dbPath) {
       }
       db.prepare('INSERT OR IGNORE INTO routine_logs(routine_id, date) VALUES (?, ?)').run(routineId, date);
       return true;
+    },
+    async addRoutineLogs(routineId, dates) {
+      transaction(() => {
+        const stmt = db.prepare('INSERT OR IGNORE INTO routine_logs(routine_id, date) VALUES (?, ?)');
+        for (const date of dates) stmt.run(routineId, date);
+      });
     },
     async updateRoutine(spaceId, id, { title, icon, color }) {
       db.prepare('UPDATE routines SET title = ?, icon = ?, color = ? WHERE id = ? AND space_id = ?')
@@ -528,6 +569,22 @@ async function createMongoStore(mongoUri) {
     };
   }
 
+  async function removeSpace(spaceId) {
+    const sid = String(spaceId);
+    const itemIds = (await items.find({ space_id: sid }, { projection: { id: 1 } }).toArray()).map((r) => r.id);
+    if (itemIds.length) await itemCompletions.deleteMany({ item_id: { $in: itemIds } });
+    const routineIds = (await routines.find({ space_id: sid }, { projection: { id: 1 } }).toArray()).map((r) => r.id);
+    if (routineIds.length) await routineLogs.deleteMany({ routine_id: { $in: routineIds } });
+    await Promise.all([
+      items.deleteMany({ space_id: sid }),
+      dates.deleteMany({ space_id: sid }),
+      habits.deleteMany({ space_id: sid }),
+      routines.deleteMany({ space_id: sid }),
+      spaceMembers.deleteMany({ space_id: sid }),
+      spaces.deleteOne({ id: sid })
+    ]);
+  }
+
   return {
     kind: 'mongodb',
     async close() {
@@ -535,9 +592,6 @@ async function createMongoStore(mongoUri) {
     },
 
     // Users & Sessions
-    async countUsers() {
-      return users.countDocuments();
-    },
     async getUserByEmail(email) {
       return users.findOne({ email: String(email) }, { projection: { _id: 0 } });
     },
@@ -549,8 +603,21 @@ async function createMongoStore(mongoUri) {
     },
     async createUser({ name, email, passwordHash, createdAt }) {
       const id = await nextSeq('users');
-      await users.insertOne({ id, name: String(name), email: String(email), password_hash: String(passwordHash), created_at: createdAt });
+      try {
+        await users.insertOne({ id, name: String(name), email: String(email), password_hash: String(passwordHash), created_at: createdAt });
+      } catch (err) {
+        if (err.code === 11000) throw conflict();
+        throw err;
+      }
       return { id, name, email };
+    },
+    async deleteUser(userId) {
+      const uid = Number(userId);
+      const owned = await spaceMembers.find({ user_id: uid, role: 'owner' }).toArray();
+      for (const row of owned) await removeSpace(row.space_id);
+      await spaceMembers.deleteMany({ user_id: uid });
+      await sessions.deleteMany({ user_id: uid });
+      await users.deleteOne({ id: uid });
     },
     async createSession({ tokenHash, userId, expiresAt, createdAt }) {
       await sessions.insertOne({
@@ -579,9 +646,6 @@ async function createMongoStore(mongoUri) {
     },
 
     // Spaces
-    async claimLegacyDefaultSpace() {
-      return false;
-    },
     async inviteCodeExists(code) {
       return Boolean(await spaces.findOne({ invite_code: String(code) }, { projection: { _id: 1 } }));
     },
@@ -609,6 +673,9 @@ async function createMongoStore(mongoUri) {
         { $setOnInsert: { space_id: String(spaceId), user_id: Number(userId), role: String(role), joined_at: joinedAt } },
         { upsert: true }
       );
+    },
+    async countSpaceMembers(spaceId) {
+      return spaceMembers.countDocuments({ space_id: String(spaceId) });
     },
     async listUserSpaces(userId) {
       const mems = await spaceMembers.find({ user_id: Number(userId) }).toArray();
@@ -641,19 +708,7 @@ async function createMongoStore(mongoUri) {
       await spaceMembers.deleteOne({ space_id: String(spaceId), user_id: Number(userId) });
     },
     async deleteSpace(spaceId) {
-      const sid = String(spaceId);
-      const itemIds = (await items.find({ space_id: sid }, { projection: { id: 1 } }).toArray()).map((r) => r.id);
-      if (itemIds.length) await itemCompletions.deleteMany({ item_id: { $in: itemIds } });
-      const routineIds = (await routines.find({ space_id: sid }, { projection: { id: 1 } }).toArray()).map((r) => r.id);
-      if (routineIds.length) await routineLogs.deleteMany({ routine_id: { $in: routineIds } });
-      await Promise.all([
-        items.deleteMany({ space_id: sid }),
-        dates.deleteMany({ space_id: sid }),
-        habits.deleteMany({ space_id: sid }),
-        routines.deleteMany({ space_id: sid }),
-        spaceMembers.deleteMany({ space_id: sid }),
-        spaces.deleteOne({ id: sid })
-      ]);
+      await removeSpace(spaceId);
     },
 
     // Items
@@ -678,7 +733,7 @@ async function createMongoStore(mongoUri) {
       return { singleRows, recurringRows, completedSet };
     },
     async getAllItems(spaceId) {
-      return (await items.find({ space_id: String(spaceId) }, { projection: { _id: 0 } }).limit(500).toArray())
+      return (await items.find({ space_id: String(spaceId) }, { projection: { _id: 0 } }).toArray())
         .map((r) => ({ ...r, assignee: r.assignee || '', done: !!r.done }));
     },
     async createItem(spaceId, { date, title, time, color, notes, assignee, repeat, createdAt }) {
@@ -701,6 +756,18 @@ async function createMongoStore(mongoUri) {
       } else {
         await itemCompletions.deleteOne({ item_id: Number(itemId), date: String(date) });
       }
+    },
+    async listCompletions(spaceId) {
+      const ids = (await items.find({ space_id: String(spaceId) }, { projection: { id: 1 } }).toArray()).map((r) => r.id);
+      if (!ids.length) return [];
+      return itemCompletions.find({ item_id: { $in: ids } }, { projection: { _id: 0 } }).toArray();
+    },
+    async addCompletions(itemId, dates) {
+      if (!dates.length) return;
+      await itemCompletions.bulkWrite(dates.map((date) => {
+        const key = { item_id: Number(itemId), date: String(date) };
+        return { updateOne: { filter: key, update: { $setOnInsert: key }, upsert: true } };
+      }));
     },
     async updateItem(spaceId, id, { date, title, time, color, notes, assignee, repeat, done }) {
       await items.updateOne(
@@ -750,9 +817,9 @@ async function createMongoStore(mongoUri) {
           created_at: r.created_at
         }));
     },
-    async createHabit(spaceId, { id, name, icon, color, startDate, createdAt }) {
-      await habits.insertOne({ id: String(id), space_id: String(spaceId), name, icon, color, startDate, resetHistory: [], created_at: createdAt });
-      return { id, name, icon, color, startDate, resetHistory: [], created_at: createdAt };
+    async createHabit(spaceId, { id, name, icon, color, startDate, resetHistory = [], createdAt }) {
+      await habits.insertOne({ id: String(id), space_id: String(spaceId), name, icon, color, startDate, resetHistory, created_at: createdAt });
+      return { id, name, icon, color, startDate, resetHistory, created_at: createdAt };
     },
     async getHabit(spaceId, id) {
       const r = await habits.findOne({ id: String(id), space_id: String(spaceId) }, { projection: { _id: 0 } });
@@ -799,6 +866,13 @@ async function createMongoStore(mongoUri) {
       }
       await routineLogs.insertOne({ routine_id: Number(routineId), date: String(date) });
       return true;
+    },
+    async addRoutineLogs(routineId, dates) {
+      if (!dates.length) return;
+      await routineLogs.bulkWrite(dates.map((date) => {
+        const key = { routine_id: Number(routineId), date: String(date) };
+        return { updateOne: { filter: key, update: { $setOnInsert: key }, upsert: true } };
+      }));
     },
     async updateRoutine(spaceId, id, { title, icon, color }) {
       await routines.updateOne({ id: Number(id), space_id: String(spaceId) }, { $set: { title, icon, color } });

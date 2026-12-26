@@ -3,62 +3,54 @@ const MONTHS = [
   'July', 'August', 'September', 'October', 'November', 'December'
 ];
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const MONTHS_GEN = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December'
-];
 const DAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const DAYS_FULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const CAT_EMOJI = { birthday: '🎂', nameday: '💐', anniversary: '❤️', event: '⭐' };
 const REPEAT_LABELS = { none: '', daily: 'Daily', weekdays: 'Mon–Fri', weekly: 'Weekly', monthly: 'Monthly' };
+const CHECK_ICON = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg>';
+const DEFAULT_COLOR = '#1f6f54';
 const ROUTINE_ICONS = ['💧', '🏃', '📚', '🧘', '🥗', '💊', '🛏️', '💻', '🚶', '✍️'];
 
 const HABIT_ACHIEVEMENTS = [
-  { id: 'day1', reqDays: 1, icon: '🌱', label: '1 Day' },
-  { id: 'day3', reqDays: 3, icon: '🔥', label: '3 Days' },
-  { id: 'week1', reqDays: 7, icon: '🏆', label: '1 Week' },
-  { id: 'week2', reqDays: 14, icon: '⚡', label: '2 Weeks' },
-  { id: 'month1', reqDays: 30, icon: '💎', label: '1 Month' },
-  { id: 'month2', reqDays: 60, icon: '🛡️', label: '2 Months' },
-  { id: 'month3', reqDays: 90, icon: '🔮', label: '3 Months' },
-  { id: 'days100', reqDays: 100, icon: '👑', label: '100 Days' },
-  { id: 'month6', reqDays: 180, icon: '🌟', label: '6 Months' },
-  { id: 'year1', reqDays: 365, icon: '⭐️', label: '1 Year' },
-  { id: 'year2', reqDays: 730, icon: '🚀', label: '2 Years' },
-  { id: 'year3', reqDays: 1095, icon: '🏛️', label: '3 Years' },
-  { id: 'year5', reqDays: 1825, icon: '🐉', label: '5 Years' },
-  { id: 'year10', reqDays: 3650, icon: '🌌', label: '10 Years' }
+  { id: 'day1', reqDays: 1, icon: '🌱', label: '1 day' },
+  { id: 'day3', reqDays: 3, icon: '🔥', label: '3 days' },
+  { id: 'week1', reqDays: 7, icon: '🏆', label: '1 week' },
+  { id: 'week2', reqDays: 14, icon: '⚡', label: '2 weeks' },
+  { id: 'month1', reqDays: 30, icon: '💎', label: '1 month' },
+  { id: 'month2', reqDays: 60, icon: '🛡️', label: '2 months' },
+  { id: 'month3', reqDays: 90, icon: '🔮', label: '3 months' },
+  { id: 'days100', reqDays: 100, icon: '👑', label: '100 days' },
+  { id: 'month6', reqDays: 180, icon: '🌟', label: '6 months' },
+  { id: 'year1', reqDays: 365, icon: '⭐️', label: '1 year' },
+  { id: 'year2', reqDays: 730, icon: '🚀', label: '2 years' },
+  { id: 'year3', reqDays: 1095, icon: '🏛️', label: '3 years' },
+  { id: 'year5', reqDays: 1825, icon: '🐉', label: '5 years' },
+  { id: 'year10', reqDays: 3650, icon: '🌌', label: '10 years' }
 ];
 
 const SPACE_TYPES = {
-  personal: { icon: '🏠', label: 'Personal', color: '#4f46e5', hint: 'Optional (e.g. Me)' },
-  couple: { icon: '❤️', label: 'Couple', color: '#f43f5e', hint: 'Names separated by commas (e.g. Alex, Emma)' },
-  family: { icon: '👨‍👩‍👧‍👦', label: 'Family', color: '#10b981', hint: 'Names separated by commas (e.g. Mom, Dad, Kate)' },
-  team: { icon: '💼', label: 'Team / Work', color: '#0ea5e9', hint: 'Team members separated by commas (e.g. John, Sara, Mark)' }
+  personal: { color: '#1f6f54', hint: '' },
+  couple: { color: '#c23b5a', hint: 'Alex, Emma' },
+  family: { color: '#c98a1b', hint: 'Mom, Dad, Kate' },
+  team: { color: '#3b6fb6', hint: 'John, Sara, Mark' }
 };
 
 const HABIT_PRESETS = [
-  { name: 'No Sugary Drinks', icon: '💧', color: '#0ea5e9', label: '💧 Healthy Hydration' },
-  { name: 'No Sweets', icon: '🍬', color: '#f43f5e', label: '🍬 Sugar-Free' },
-  { name: 'Less Screen Time', icon: '📱', color: '#4f46e5', label: '📱 Less Screen' },
-  { name: 'Daily Exercise', icon: '🏃', color: '#10b981', label: '🏃 Exercise' },
-  { name: 'Read Before Bed', icon: '📚', color: '#8b5cf6', label: '📚 Reading' },
-  { name: 'No Fast Food', icon: '🍔', color: '#f59e0b', label: '🍔 No Fast Food' },
-  { name: 'Alcohol-Free', icon: '🍺', color: '#10b981', label: '🍺 Alcohol-Free' },
-  { name: 'Personal Goal', icon: '🔒', color: '#64748b', label: '🔒 Private Goal' }
+  { name: 'No sweets', icon: '🍬', color: '#c23b5a' },
+  { name: 'No fast food', icon: '🍔', color: '#c98a1b' },
+  { name: 'Alcohol-free', icon: '🍺', color: '#1f6f54' },
+  { name: 'Smoke-free', icon: '🚬', color: '#c2552d' },
+  { name: 'Less screen time', icon: '📱', color: '#3b6fb6' },
+  { name: 'Daily exercise', icon: '🏃', color: '#1f6f54' },
+  { name: 'Private goal', icon: '🔒', color: '#7a5bb0' }
 ];
 
-const ICON_CATEGORIES = {
-  drinks: ['🍺', '🍷', '🍸', '🍹', '🍾', '🥂', '🍻', '☕', '🥤', '🧋', '🧃', '🍵'],
-  habits: ['🚬', '💨', '📱', '💻', '🎮', '📺', '🎰', '🎲', '🛍️', '💸', '🔞', '💊'],
-  food: ['🍔', '🍕', '🍟', '🍩', '🍬', '🍰', '🍿', '🌭', '🌮', '🍦', '🍫', '🥓'],
-  sport: ['🏃', '🏋️', '🧘', '🚴', '🏊', '🚶', '🤸', '⚽', '🥊', '💧', '🥗'],
-  mindset: ['⚡', '🔥', '🏆', '👑', '💎', '🌟', '🚀', '🎯', '🧠', '🌙', '📚', '💰', '🌱'],
-  discreet: ['🔒', '🔑', '🛡️', '🕶️', '🤫', '🧱', '💼', '🕵️']
-};
-
-const ALL_ICONS = Array.from(new Set(Object.values(ICON_CATEGORIES).flat()));
-const QUICK_ICONS = ['🍺', '🚬', '🍔', '🍬', '🎮', '📱', '🏃', '🏋️', '☕', '🧘', '💧', '🔒', '⚡'];
+const ALL_ICONS = [
+  '🍺', '🍷', '🍸', '☕', '🥤', '🍵', '🚬', '💨', '📱', '💻', '🎮', '📺', '🎰', '🛍️', '💸', '💊',
+  '🍔', '🍕', '🍟', '🍩', '🍬', '🍰', '🍫', '🥓', '🏃', '🏋️', '🧘', '🚴', '🏊', '🚶', '⚽', '🥊',
+  '💧', '🥗', '⚡', '🔥', '🏆', '💎', '🌟', '🚀', '🎯', '🧠', '🌙', '📚', '💰', '🌱', '🔒', '🔑',
+  '🛡️', '🕶️', '🤫', '💼'
+];
 
 const EMOJI_KEYWORDS = {
   '🍺': ['beer', 'alcohol', 'drinks', 'sobriety'],
@@ -95,9 +87,9 @@ const state = {
   summaryYear: nowInit.getFullYear(),
   summaryMonth: nowInit.getMonth() + 1,
   summaryData: null,
-  spaceId: localStorage.getItem('dp_space') || 'default',
-  spaces: loadSavedSpaces(),
-  currentSpace: { id: 'default', name: 'My Calendar', color: '#4f46e5', type: 'personal', members: [] },
+  spaceId: localStorage.getItem('dp_space'),
+  spaces: [],
+  currentSpace: { id: null, name: '', color: DEFAULT_COLOR, type: 'personal', members: [] },
   items: [],
   dates: [],
   habits: [],
@@ -105,30 +97,30 @@ const state = {
   memberFilter: 'all',
   activeHabitId: localStorage.getItem('dp_habit') || null,
   dateFilter: 'all',
+  searchItems: null,
   itemColor: 'default',
   dateCat: 'birthday',
-  habitColor: '#10b981',
-  routineColor: '#4f46e5',
-  newSpaceType: 'family',
+  habitColor: DEFAULT_COLOR,
+  routineColor: DEFAULT_COLOR,
+  newSpaceType: 'personal',
   editSpaceType: 'personal',
-  newSpaceColor: '#10b981',
-  editSpaceColor: '#4f46e5'
+  newSpaceColor: DEFAULT_COLOR,
+  editSpaceColor: DEFAULT_COLOR
 };
 
 let sse = null;
 let toastTimer = null;
+let refreshTimer = null;
+let recoverTimer = null;
+let loadSeq = 0;
 
-function loadSavedSpaces() {
-  try {
-    const list = JSON.parse(localStorage.getItem('dp_spaces') || '[]');
-    if (Array.isArray(list) && list.length > 0) return list;
-  } catch {}
-  return [{ id: 'default', name: 'My Calendar', color: '#4f46e5' }];
+function saveSpaceId() {
+  if (state.spaceId) localStorage.setItem('dp_space', state.spaceId);
 }
 
-function saveSpaces() {
-  localStorage.setItem('dp_spaces', JSON.stringify(state.spaces));
-  localStorage.setItem('dp_space', state.spaceId);
+function setView(view) {
+  state.view = view;
+  localStorage.setItem('dp_view', view);
 }
 
 function upsertSpace(space) {
@@ -142,63 +134,55 @@ function upsertSpace(space) {
   };
   if (idx >= 0) state.spaces[idx] = entry;
   else state.spaces.push(entry);
-  saveSpaces();
+  saveSpaceId();
   renderSpaceSelect();
 }
 
 function showToast(msg, type = 'success') {
   const el = document.getElementById('toast');
-  const textEl = document.getElementById('toastText');
-  if (textEl) textEl.textContent = msg;
-  else el.textContent = msg;
-  el.classList.remove('toast-error', 'toast-info');
-  if (type === 'error') el.classList.add('toast-error');
-  else if (type === 'info') el.classList.add('toast-info');
+  el.textContent = msg;
+  el.classList.toggle('toast-error', type === 'error');
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  toastTimer = setTimeout(() => el.classList.remove('show'), type === 'error' ? 5000 : 2600);
 }
 
-function showConfirm({ title = 'Confirm action', message = '', confirmText = 'Confirm', cancelText = 'Cancel', danger = true, icon = '⚠️' } = {}) {
-  return new Promise((resolve) => {
-    const backdrop = document.getElementById('confirmModal');
-    const modal = backdrop.querySelector('.confirm-modal');
-    const titleEl = document.getElementById('confirmTitle');
-    const msgEl = document.getElementById('confirmMessage');
-    const iconEl = document.getElementById('confirmIcon');
-    const okBtn = document.getElementById('confirmOkBtn');
-    const cancelBtn = document.getElementById('confirmCancelBtn');
+// DIALOGS: one helper pair handles focus and keeps the page behind them inert
+let returnFocusTo = null;
 
-    titleEl.textContent = title;
-    msgEl.textContent = message;
-    iconEl.textContent = icon;
-    okBtn.textContent = confirmText;
-    cancelBtn.textContent = cancelText;
-    okBtn.className = danger ? 'btn-danger' : 'btn-primary';
-    modal.classList.toggle('is-neutral', !danger);
+function openModal(id, focusId) {
+  if (!document.querySelector('.modal-backdrop.open')) returnFocusTo = document.activeElement;
+  document.getElementById(id).classList.add('open');
+  document.getElementById('appShell').inert = true;
+  if (focusId) document.getElementById(focusId).focus();
+  else document.querySelector(`#${id} [data-close]`)?.focus();
+}
 
-    const cleanup = (result) => {
-      backdrop.classList.remove('open');
-      okBtn.removeEventListener('click', onOk);
-      cancelBtn.removeEventListener('click', onCancel);
-      backdrop.removeEventListener('click', onBackdrop);
-      document.removeEventListener('keydown', onKey);
-      resolve(result);
-    };
-    const onOk = () => cleanup(true);
-    const onCancel = () => cleanup(false);
-    const onBackdrop = (e) => { if (e.target === backdrop) cleanup(false); };
-    const onKey = (e) => {
-      if (e.key === 'Escape') cleanup(false);
-    };
+function closeModals() {
+  if (!document.querySelector('.modal-backdrop.open')) return;
+  document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('open'));
+  document.getElementById('appShell').inert = false;
+  if (returnFocusTo && returnFocusTo.isConnected) returnFocusTo.focus();
+  returnFocusTo = null;
+}
 
-    okBtn.addEventListener('click', onOk);
-    cancelBtn.addEventListener('click', onCancel);
-    backdrop.addEventListener('click', onBackdrop);
-    document.addEventListener('keydown', onKey);
-    backdrop.classList.add('open');
-    cancelBtn.focus();
-  });
+let resolveConfirm = null;
+
+function showConfirm({ title, message = '', confirmText = 'Confirm', danger = true }) {
+  document.getElementById('confirmTitle').textContent = title;
+  document.getElementById('confirmMessage').textContent = message;
+  const okBtn = document.getElementById('confirmOkBtn');
+  okBtn.textContent = confirmText;
+  okBtn.className = danger ? 'btn-danger-solid' : 'btn-primary';
+  openModal('confirmModal', 'confirmCancelBtn');
+  return new Promise((resolve) => { resolveConfirm = resolve; });
+}
+
+function answerConfirm(result) {
+  document.getElementById('confirmModal').classList.remove('open');
+  if (!document.querySelector('.modal-backdrop.open')) document.getElementById('appShell').inert = false;
+  if (resolveConfirm) resolveConfirm(result);
+  resolveConfirm = null;
 }
 
 function toIso(d) {
@@ -215,13 +199,11 @@ function fromIso(iso) {
 
 function formatDateTime(isoStr) {
   const d = new Date(isoStr);
-  if (Number.isNaN(d.getTime())) return '--.--.----';
-  const dd = String(d.getDate()).padStart(2, '0');
-  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  if (Number.isNaN(d.getTime())) return '';
   const yyyy = d.getFullYear();
   const hh = String(d.getHours()).padStart(2, '0');
   const min = String(d.getMinutes()).padStart(2, '0');
-  return `${dd}.${mm}.${yyyy} ${hh}:${min}`;
+  return `${d.getDate()} ${MONTHS_SHORT[d.getMonth()]} ${yyyy}, ${hh}:${min}`;
 }
 
 function toLocalDateTimeInput(dateObj) {
@@ -262,12 +244,17 @@ function getLast7DaysIso() {
   return out;
 }
 
+// 29 February is shown on the 28th in years that do not have it
+function dayInYear(ev, year) {
+  return Math.min(ev.day, new Date(year, ev.month, 0).getDate());
+}
+
 function datesForDay(dateObj) {
   const m = dateObj.getMonth() + 1;
   const d = dateObj.getDate();
   const y = dateObj.getFullYear();
   return state.dates
-    .filter((ev) => ev.month === m && ev.day === d && (ev.recurring || ev.year === y))
+    .filter((ev) => ev.month === m && dayInYear(ev, y) === d && (ev.recurring || ev.year === y))
     .map((ev) => ({
       ...ev,
       age: ev.year && ev.recurring && y >= ev.year ? y - ev.year : null
@@ -282,8 +269,9 @@ function computeUpcoming() {
   for (const ev of state.dates) {
     let target;
     if (ev.recurring) {
-      target = new Date(today.getFullYear(), ev.month - 1, ev.day);
-      if (target < today) target = new Date(today.getFullYear() + 1, ev.month - 1, ev.day);
+      const y = today.getFullYear();
+      target = new Date(y, ev.month - 1, dayInYear(ev, y));
+      if (target < today) target = new Date(y + 1, ev.month - 1, dayInYear(ev, y + 1));
     } else {
       target = new Date(ev.year || today.getFullYear(), ev.month - 1, ev.day);
       if (target < today) continue;
@@ -298,7 +286,7 @@ function computeUpcoming() {
     });
   }
 
-  return out.sort((a, b) => a.daysUntil - b.daysUntil || a.title.localeCompare(b.title, 'pl'));
+  return out.sort((a, b) => a.daysUntil - b.daysUntil || a.title.localeCompare(b.title));
 }
 
 function countdownText(days) {
@@ -307,12 +295,17 @@ function countdownText(days) {
   return `in ${days} days`;
 }
 
+function plural(n, word) {
+  return `${n} ${word}${n === 1 ? '' : 's'}`;
+}
+
 function esc(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 function parseQuickInput(raw) {
@@ -385,12 +378,8 @@ function setAuthTab(tab) {
 }
 
 function showAuthGate(defaultTab = 'login') {
-  if (sse) {
-    sse.close();
-    sse = null;
-  }
-  state.authUser = null;
-  state.space = null;
+  closeModals();
+  disconnectSSE();
   state.spaceId = null;
   state.activeHabitId = null;
   state.items = [];
@@ -400,7 +389,7 @@ function showAuthGate(defaultTab = 'login') {
   state.spaces = [];
   state.summaryData = null;
   try {
-    localStorage.removeItem('dp_spaces');
+    localStorage.removeItem('dp_spaces'); // left over from older versions
     localStorage.removeItem('dp_space');
     localStorage.removeItem('dp_habit');
   } catch { /* ignore storage errors */ }
@@ -423,18 +412,46 @@ function spaceBase() {
   return `/api/spaces/${encodeURIComponent(state.spaceId)}`;
 }
 
-function connectSSE() {
-  if (sse) {
-    sse.close();
-    sse = null;
-  }
-  const dot = document.getElementById('liveDot');
-  dot.classList.remove('on');
+function disconnectSSE() {
+  clearTimeout(recoverTimer);
+  clearTimeout(refreshTimer);
+  if (sse) sse.close();
+  sse = null;
+  document.getElementById('liveDot').classList.remove('on');
+}
 
-  sse = new EventSource(`${spaceBase()}/stream`);
-  sse.addEventListener('connected', () => dot.classList.add('on'));
-  sse.addEventListener('update', () => loadData(true));
-  sse.onerror = () => dot.classList.remove('on');
+function connectSSE() {
+  disconnectSSE();
+  const dot = document.getElementById('liveDot');
+  const stream = new EventSource(`${spaceBase()}/stream`);
+  sse = stream;
+  stream.addEventListener('connected', () => dot.classList.add('on'));
+  stream.addEventListener('update', () => {
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(() => loadData(true), 200);
+  });
+  stream.onerror = () => {
+    dot.classList.remove('on');
+    // The browser retries dropped connections itself; a refused one needs a closer look
+    if (sse === stream && stream.readyState === EventSource.CLOSED) {
+      recoverTimer = setTimeout(recoverStream, 3000);
+    }
+  };
+}
+
+async function recoverStream() {
+  try {
+    const list = await api('/api/spaces');
+    if (list.some((s) => s.id === state.spaceId)) {
+      connectSSE();
+    } else {
+      closeModals();
+      await bootWorkspace();
+      showToast('You no longer have access to that calendar', 'error');
+    }
+  } catch {
+    if (!document.getElementById('appShell').hidden) recoverTimer = setTimeout(recoverStream, 15000);
+  }
 }
 
 async function switchSpace(code) {
@@ -447,15 +464,14 @@ async function switchSpace(code) {
     await loadData();
     return true;
   } catch (err) {
-    if (code !== 'default') {
-      showToast(err.message, 'error');
-      return false;
-    }
+    showToast(err.message, 'error');
+    renderSpaceSelect();
     return false;
   }
 }
 
 async function loadData(silent = false) {
+  const seq = ++loadSeq;
   const todayIso = toIso(new Date());
   let from, to;
   if (state.view === 'today') {
@@ -484,9 +500,11 @@ async function loadData(silent = false) {
     }
 
     const [space, items, dates, habits, routines, summary] = await Promise.all(requests);
+    if (seq !== loadSeq) return; // a newer request has replaced this one
     state.currentSpace = space;
     upsertSpace(space);
     state.items = items;
+    state.searchItems = null;
     state.dates = dates;
     state.habits = habits;
     state.routines = routines;
@@ -499,7 +517,7 @@ async function loadData(silent = false) {
 
     render();
   } catch (err) {
-    if (!silent) showToast(err.message, 'error');
+    if (!silent && seq === loadSeq) showToast(err.message, 'error');
   }
 }
 
@@ -508,11 +526,10 @@ function renderSpaceSelect() {
   const sel = document.getElementById('spaceSelect');
   sel.innerHTML = state.spaces
     .map((s) => {
-      const ico = (SPACE_TYPES[s.type] || SPACE_TYPES.personal).icon;
-      return `<option value="${esc(s.id)}" ${s.id === state.spaceId ? 'selected' : ''}>${ico} ${esc(s.name)}</option>`;
+      return `<option value="${esc(s.id)}" ${s.id === state.spaceId ? 'selected' : ''}>${esc(s.name)}</option>`;
     })
     .join('');
-  document.getElementById('spaceDot').style.background = state.currentSpace.color || '#4f46e5';
+  document.getElementById('spaceDot').style.background = state.currentSpace.color || DEFAULT_COLOR;
 }
 
 function getFilteredItems() {
@@ -534,11 +551,10 @@ function renderMemberFilter() {
   }
   bar.hidden = false;
   bar.innerHTML = `
-    <span class="member-filter-lbl">Osoby:</span>
-    <button type="button" class="member-pill ${state.memberFilter === 'all' ? 'active' : ''}" data-mfilter="all">All</button>
+    <button type="button" class="chip ${state.memberFilter === 'all' ? 'active' : ''}" data-mfilter="all">Everyone</button>
     ${members
       .map(
-        (m) => `<button type="button" class="member-pill ${state.memberFilter === m ? 'active' : ''}" data-mfilter="${esc(m)}">${esc(m)}</button>`
+        (m) => `<button type="button" class="chip ${state.memberFilter === m ? 'active' : ''}" data-mfilter="${esc(m)}">${esc(m)}</button>`
       )
       .join('')}
   `;
@@ -551,6 +567,7 @@ function renderMemberFilter() {
 }
 
 function render() {
+  const draft = captureDraft();
   renderSpaceSelect();
   renderHeader();
   renderMemberFilter();
@@ -569,27 +586,17 @@ function render() {
   }
 
   const addBtn = document.getElementById('addBtn');
-  if (addBtn) {
-    if (state.view === 'summary') {
-      addBtn.hidden = true;
-    } else {
-      addBtn.hidden = false;
-      const labels = {
-        today: '+ Task',
-        week: '+ Task',
-        month: '+ Task',
-        dates: '+ Date',
-        habits: '+ Challenge'
-      };
-      addBtn.textContent = labels[state.view] || '+ Add';
-    }
-  }
+  addBtn.hidden = state.view === 'summary';
+  addBtn.textContent = { dates: 'Add date', habits: 'Add streak' }[state.view] || 'Add task';
 
   const isCalView = ['today', 'week', 'month'].includes(state.view);
   const activeSection = isCalView ? 'calendar' : state.view;
 
   document.querySelectorAll('.tab[data-section]').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.section === activeSection);
+    const on = btn.dataset.section === activeSection;
+    btn.classList.toggle('active', on);
+    if (on) btn.setAttribute('aria-current', 'page');
+    else btn.removeAttribute('aria-current');
   });
 
   const modeSwitch = document.getElementById('calModeSwitch');
@@ -610,138 +617,72 @@ function render() {
   else if (state.view === 'dates') renderDates();
   else if (state.view === 'habits') renderHabits();
   else renderSummary();
+  restoreDraft(draft);
+}
+
+// Live updates redraw the page; text being typed into a quick-add field must survive that
+function captureDraft() {
+  const el = document.activeElement;
+  return el && el.dataset && el.dataset.quick ? { key: el.dataset.quick, value: el.value } : null;
+}
+
+function restoreDraft(draft) {
+  if (!draft) return;
+  const el = document.querySelector(`[data-quick="${draft.key}"]`);
+  if (!el) return;
+  el.value = draft.value;
+  el.focus({ preventScroll: true });
 }
 
 function renderHeader() {
-  const pageTitle = document.getElementById('pageTitle');
-  const pageSub = document.getElementById('pageSubtitle');
-  const periodTitle = document.getElementById('periodTitle');
-  const subbar = document.getElementById('calSubbar');
-  const todayBtn = document.getElementById('todayBtn');
-
   const now = new Date();
-  const fullToday = `${DAYS_FULL[now.getDay()]}, ${now.getDate()} ${MONTHS_GEN[now.getMonth()]} ${now.getFullYear()}`;
+  const c = state.cursor;
+  let title = '';
+  let sub = '';
 
   if (state.view === 'today') {
-    const h = now.getHours();
-    pageTitle.textContent = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
-    pageSub.textContent = fullToday;
-    subbar.hidden = true;
-    return;
-  }
-
-  if (state.view === 'dates') {
-    pageTitle.textContent = 'Important Dates';
-    pageSub.textContent = 'Birthdays, name days, anniversaries & events';
-    subbar.hidden = true;
-    return;
-  }
-
-  if (state.view === 'habits') {
-    pageTitle.textContent = 'Habits & Streaks';
-    pageSub.textContent = 'Streak counters and milestone badges';
-    subbar.hidden = true;
-    return;
-  }
-
-  subbar.hidden = false;
-
-  if (state.view === 'summary') {
-    pageTitle.textContent = 'Summary';
-    pageSub.textContent = 'Monthly and yearly statistics';
-    periodTitle.textContent = `Year ${state.summaryYear}`;
-    todayBtn.textContent = 'This year';
-    return;
-  }
-
-  todayBtn.textContent = 'Today';
-
-  if (state.view === 'week') {
-    pageTitle.textContent = 'Weekly Plan';
-    pageSub.textContent = '';
-    const days = getWeekDays(state.cursor);
-    const a = days[0];
-    const b = days[6];
-    if (a.getMonth() === b.getMonth()) {
-      periodTitle.textContent = `${a.getDate()}–${b.getDate()} ${MONTHS_SHORT[a.getMonth()]} ${a.getFullYear()}`;
-    } else if (a.getFullYear() === b.getFullYear()) {
-      periodTitle.textContent = `${a.getDate()} ${MONTHS_SHORT[a.getMonth()]} – ${b.getDate()} ${MONTHS_SHORT[b.getMonth()]} ${a.getFullYear()}`;
-    } else {
-      periodTitle.textContent = `${a.getDate()} ${MONTHS_SHORT[a.getMonth()]} ${a.getFullYear()} – ${b.getDate()} ${MONTHS_SHORT[b.getMonth()]} ${b.getFullYear()}`;
-    }
+    title = `${DAYS_FULL[now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]}`;
+  } else if (state.view === 'week') {
+    const days = getWeekDays(c);
+    const [a, b] = [days[0], days[6]];
+    const sameYear = a.getFullYear() === b.getFullYear();
+    const sameMonth = sameYear && a.getMonth() === b.getMonth();
+    const start = `${a.getDate()}${sameMonth ? '' : ` ${MONTHS_SHORT[a.getMonth()]}`}${sameYear ? '' : ` ${a.getFullYear()}`}`;
+    title = `${start} – ${b.getDate()} ${sameMonth ? MONTHS[b.getMonth()] : MONTHS_SHORT[b.getMonth()]} ${b.getFullYear()}`;
   } else if (state.view === 'month') {
-    pageTitle.textContent = 'Month View';
-    pageSub.textContent = '';
-    periodTitle.textContent = `${MONTHS[state.cursor.getMonth()]} ${state.cursor.getFullYear()}`;
+    title = `${MONTHS[c.getMonth()]} ${c.getFullYear()}`;
+  } else if (state.view === 'summary') {
+    title = String(state.summaryYear);
+  } else {
+    title = state.view === 'dates' ? 'Important dates' : 'Streaks';
+    sub = state.view === 'dates' ? 'Sorted by what comes next' : '';
   }
+
+  document.getElementById('pageTitle').textContent = title;
+  document.getElementById('pageSubtitle').textContent = sub;
+  document.getElementById('calSubbar').hidden = !['week', 'month', 'summary'].includes(state.view);
+  document.getElementById('todayBtn').textContent =
+    { week: 'This week', month: 'This month', summary: 'This year' }[state.view] || 'Today';
 }
 
-function renderUpcoming() {
-  const bar = document.getElementById('upcomingBar');
-  if (!bar) return;
-  if (state.view !== 'week') {
-    bar.hidden = true;
-    bar.innerHTML = '';
-    return;
-  }
-  const soon = computeUpcoming().filter((ev) => ev.daysUntil <= 14).slice(0, 6);
-  if (soon.length === 0) {
-    bar.hidden = true;
-    bar.innerHTML = '';
-    return;
-  }
-  bar.hidden = false;
-  bar.innerHTML = soon
-    .map(
-      (ev) => `
-      <button class="up-pill ${ev.daysUntil === 0 ? 'today' : ''}" data-jump="${ev.nextIso}">
-        <span>${CAT_EMOJI[ev.category] || '⭐'}</span>
-        <span>${esc(ev.title)}${ev.age ? ` (${ev.age})` : ''}</span>
-        <span class="up-days">${countdownText(ev.daysUntil)}</span>
-      </button>
-    `
-    )
-    .join('');
-
-  bar.querySelectorAll('[data-jump]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.selectedDate = btn.dataset.jump;
-      state.cursor = fromIso(btn.dataset.jump);
-      loadData();
-    });
-  });
-}
-
-// ROUTINE LIST HELPER (reused in Today & Habits views)
 function renderRoutinesInto(containerEl, todayIso) {
-  if (!containerEl) return;
   const last7 = getLast7DaysIso();
 
   if (!state.routines.length) {
-    containerEl.innerHTML =
-      '<div class="empty-line" style="padding:18px 8px">Add a daily routine to check off (e.g. Drink 2L Water, Workout, Reading).</div>';
+    containerEl.innerHTML = '<p class="empty-line">Things you want to do every day go here.</p>';
     return;
   }
 
   containerEl.innerHTML = state.routines
     .map((r) => {
       const logSet = new Set(r.logs || []);
-      const dots = last7
-        .map((iso) => `<span class="routine-dot ${logSet.has(iso) ? 'on' : ''}" title="${iso}"></span>`)
-        .join('');
+      const week = last7.map((iso) => `<i class="${logSet.has(iso) ? 'on' : ''}" title="${iso}"></i>`).join('');
       return `
-        <div class="routine-row ${r.doneToday ? 'done' : ''}" style="--rc:${esc(r.color || '#4f46e5')}">
-          <button type="button" class="routine-check" data-toggle-routine="${r.id}" aria-label="Odhacz">
-            ${r.doneToday ? '✓' : ''}
-          </button>
-          <div class="routine-main" data-edit-routine="${r.id}">
-            <div class="routine-top">
-              <span>${esc(r.icon || '💧')}</span>
-              <span class="routine-title">${esc(r.title)}</span>
-            </div>
-            <div class="routine-dots">${dots}</div>
-          </div>
-          <span class="routine-streak ${r.streak >= 3 ? 'hot' : ''}">🔥 ${r.streak}d</span>
+        <div class="routine-row" style="--rc:${esc(r.color || DEFAULT_COLOR)}">
+          <button type="button" class="check ${r.doneToday ? 'on' : ''}" data-toggle-routine="${r.id}" aria-pressed="${r.doneToday}" aria-label="Done today: ${esc(r.title)}">${CHECK_ICON}</button>
+          <button type="button" class="routine-main" data-edit-routine="${r.id}">${esc(r.icon)} ${esc(r.title)}</button>
+          <span class="routine-days" aria-hidden="true">${week}</span>
+          <span class="routine-streak">${plural(r.streak, 'day')}</span>
         </div>
       `;
     })
@@ -773,7 +714,6 @@ function renderRoutinesInto(containerEl, todayIso) {
 // TODAY DASHBOARD
 function renderDemoBanner() {
   const el = document.getElementById('demoBanner');
-  if (!el) return;
   const isOwner = state.currentSpace && state.currentSpace.role === 'owner';
   if (!isOwner) {
     el.hidden = true;
@@ -786,23 +726,12 @@ function renderDemoBanner() {
     state.dates.length === 0 &&
     state.habits.length === 0;
 
-  if (hasDemo) {
-    el.hidden = false;
-    el.innerHTML = `
-      <span class="demo-banner-text">✨ <span>Sample data is loaded — explore the app, or remove all sample items in one click.</span></span>
-      <button type="button" class="btn-danger btn-sm" id="bannerClearDemoBtn">Delete all sample data</button>
-    `;
-    document.getElementById('bannerClearDemoBtn')?.addEventListener('click', clearDemoDataUI);
-  } else if (isEmpty) {
-    el.hidden = false;
-    el.innerHTML = `
-      <span class="demo-banner-text">✨ <span>Your calendar is empty. Load sample tasks, routines, dates &amp; streaks to preview?</span></span>
-      <button type="button" class="btn-secondary btn-sm" id="bannerSeedDemoBtn">Load sample data</button>
-    `;
-    document.getElementById('bannerSeedDemoBtn')?.addEventListener('click', seedDemoDataUI);
-  } else {
-    el.hidden = true;
-  }
+  el.hidden = !hasDemo && !isEmpty;
+  if (el.hidden) return;
+  el.innerHTML = hasDemo
+    ? '<span>This calendar contains sample data.</span><button type="button" class="link-btn">Remove sample data</button>'
+    : '<span>This calendar is empty.</span><button type="button" class="link-btn">Load sample data</button>';
+  el.querySelector('button').addEventListener('click', hasDemo ? clearDemoDataUI : seedDemoDataUI);
 }
 
 async function seedDemoDataUI() {
@@ -817,16 +746,15 @@ async function seedDemoDataUI() {
 
 async function clearDemoDataUI() {
   const ok = await showConfirm({
-    title: 'Delete sample data?',
-    message: 'All sample tasks, routines, important dates, and streak counters will be removed. Your own items will stay untouched.',
-    confirmText: 'Delete all',
-    icon: '🗑️'
+    title: 'Remove sample data?',
+    message: 'Sample tasks, routines, dates and streaks will be removed. Anything you added or edited stays.',
+    confirmText: 'Remove'
   });
   if (!ok) return;
   try {
     await api(`${spaceBase()}/demo`, { method: 'DELETE' });
     await loadData();
-    showToast('All sample data deleted');
+    showToast('Sample data removed');
   } catch (err) {
     showToast(err.message, 'error');
   }
@@ -840,75 +768,36 @@ function renderToday() {
   const todayItems = getFilteredItems().filter((i) => i.date === todayIso);
   const doneItems = todayItems.filter((i) => i.done).length;
   const doneRoutines = state.routines.filter((r) => r.doneToday).length;
-  const itemsPct = todayItems.length ? Math.round((doneItems / todayItems.length) * 100) : 0;
-  const routinesPct = state.routines.length ? Math.round((doneRoutines / state.routines.length) * 100) : 0;
+  document.getElementById('todayTally').textContent = todayItems.length ? `${doneItems} of ${todayItems.length} done` : '';
+  document.getElementById('routineTally').textContent = state.routines.length ? `${doneRoutines} of ${state.routines.length} done` : '';
 
-  const streakChips = state.habits
+  const streaksEl = document.getElementById('todayStreaks');
+  document.getElementById('todayStreaksCard').hidden = !state.habits.length;
+  streaksEl.innerHTML = state.habits
     .slice(0, 4)
-    .map((h) => {
-      const days = Math.floor(Math.max(0, Date.now() - new Date(h.startDate).getTime()) / 86400000);
-      return `
-        <button type="button" class="streak-chip" style="--hc:${esc(h.color || '#10b981')}" data-dash-habit="${esc(h.id)}" title="${esc(h.name)}">
-          <span>${esc(h.icon || '⚡')}</span>
-          <span>${esc(h.name)}</span>
-          <strong>${days}d</strong>
-        </button>
-      `;
-    })
+    .map((h) => `
+      <button type="button" class="streak-row" data-dash-habit="${esc(h.id)}">
+        <span>${esc(h.icon || '⚡')}</span>
+        <span>${esc(h.name)}</span>
+        <span>${plural(daysSince(h.startDate), 'day')}</span>
+      </button>
+    `)
     .join('');
-
-  const overviewEl = document.getElementById('todayStats');
-  overviewEl.innerHTML = `
-    <div class="overview-metrics">
-      <div class="overview-metric">
-        <div class="overview-metric-text">
-          <div class="overview-metric-top">
-            <strong>${doneItems} / ${todayItems.length}</strong>
-            <span>Tasks today</span>
-          </div>
-          <div class="overview-bar-mini"><div class="stat-pill-fill" style="width:${itemsPct}%"></div></div>
-        </div>
-      </div>
-      <div class="overview-metric">
-        <div class="overview-metric-text">
-          <div class="overview-metric-top">
-            <strong>${doneRoutines} / ${state.routines.length}</strong>
-            <span>Routines today</span>
-          </div>
-          <div class="overview-bar-mini"><div class="stat-pill-fill emerald" style="width:${routinesPct}%"></div></div>
-        </div>
-      </div>
-    </div>
-    ${streakChips ? `<div class="overview-streaks">${streakChips}</div>` : ''}
-  `;
-
-  overviewEl.querySelectorAll('[data-dash-habit]').forEach((btn) => {
+  streaksEl.querySelectorAll('[data-dash-habit]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.activeHabitId = btn.dataset.dashHabit;
-      localStorage.setItem('dp_habit', state.activeHabitId);
-      state.view = 'habits';
-      localStorage.setItem('dp_view', 'habits');
+      setActiveHabit(btn.dataset.dashHabit);
+      setView('habits');
       render();
     });
   });
 
   const todayDates = datesForDay(now);
-  document.getElementById('todayDatesList').innerHTML = todayDates
-    .map(
-      (ev) => `
-      <div class="date-pill" data-date-id="${ev.id}">
-        <span>${CAT_EMOJI[ev.category] || '⭐'}</span>
-        <span class="date-pill-title">${esc(ev.title)}</span>
-        ${ev.age ? `<span class="date-pill-age">${ev.age}</span>` : ''}
-      </div>
-    `
-    )
-    .join('');
+  document.getElementById('todayDatesList').innerHTML = todayDates.map(renderDatePill).join('');
 
   const itemsEl = document.getElementById('todayItemsList');
   itemsEl.innerHTML = todayItems.length
     ? todayItems.map(renderItemRow).join('')
-    : '<div class="empty-line" style="padding:18px 8px">No tasks for today — add one below.</div>';
+    : '<p class="empty-line">Nothing planned for today.</p>';
   bindItemEvents(document.getElementById('view-today'));
 
   renderRoutinesInto(document.getElementById('routinesList'), todayIso);
@@ -923,17 +812,7 @@ function renderToday() {
     upCard.hidden = false;
     upEl.innerHTML = soon
       .map((ev) => {
-        const cls = ev.daysUntil === 0 ? 'today' : ev.daysUntil <= 7 ? 'soon' : '';
-        return `
-          <div class="today-up-row" data-up-date-id="${ev.id}">
-            <span>${CAT_EMOJI[ev.category] || '⭐'}</span>
-            <div class="today-up-main">
-              <div class="today-up-title">${esc(ev.title)}${ev.age ? ` (${ev.age})` : ''}</div>
-              <div class="today-up-date">${ev.day} ${MONTHS_GEN[ev.month - 1]}</div>
-            </div>
-            <span class="countdown ${cls}">${countdownText(ev.daysUntil)}</span>
-          </div>
-        `;
+        return renderDateRow(ev, `${ev.day} ${MONTHS[ev.month - 1]}`, `data-up-date-id="${ev.id}"`);
       })
       .join('');
 
@@ -946,26 +825,48 @@ function renderToday() {
   }
 }
 
-function renderItemRow(item) {
-  const repeatBadge =
-    item.repeat && item.repeat !== 'none'
-      ? `<span class="item-repeat-badge" title="${REPEAT_LABELS[item.repeat] || ''}">↻</span>`
-      : '';
-  const assigneeBadge = item.assignee
-    ? `<span class="item-assignee-pill">${esc(item.assignee)}</span>`
-    : '';
-  const metaLine =
-    item.time || item.assignee
-      ? `<div class="item-meta-line">${item.time ? `<span class="item-time">${esc(item.time)}</span>` : ''}${assigneeBadge}</div>`
-      : '';
+function daysSince(iso) {
+  return Math.floor(Math.max(0, Date.now() - new Date(iso).getTime()) / 86400000);
+}
+
+function setActiveHabit(id) {
+  state.activeHabitId = id;
+  localStorage.setItem('dp_habit', id);
+}
+
+function renderDatePill(ev) {
   return `
-    <div class="item-row ${item.done ? 'done' : ''}" draggable="${item.repeat && item.repeat !== 'none' ? 'false' : 'true'}" data-item-id="${item.id}" data-item-date="${item.date}" data-color="${esc(item.color || 'default')}">
-      <button type="button" class="item-check ${item.done ? 'checked' : ''}" data-toggle="${item.id}" data-occ-date="${item.date}" aria-label="Gotowe">
-        ${item.done ? '✓' : ''}
-      </button>
-      <div class="item-content">
-        ${metaLine}
-        <span class="item-title">${esc(item.title)}${repeatBadge}</span>
+    <button type="button" class="date-pill" data-date-id="${ev.id}">
+      <span>${CAT_EMOJI[ev.category] || '⭐'}</span>
+      <span>${esc(ev.title)}</span>
+      ${ev.age ? `<span>${ev.age}</span>` : ''}
+    </button>
+  `;
+}
+
+function renderDateRow(ev, sub, attrs, withCountdown = true) {
+  return `
+    <button type="button" class="line-row" ${attrs}>
+      <span class="line-ico">${CAT_EMOJI[ev.category] || '⭐'}</span>
+      <span class="line-main">
+        <span class="line-title">${esc(ev.title)}${ev.age ? ` (${ev.age})` : ''}</span>
+        <span class="line-sub">${esc(sub)}</span>
+      </span>
+      ${withCountdown ? `<span class="countdown ${ev.daysUntil <= 7 ? 'soon' : ''}">${countdownText(ev.daysUntil)}</span>` : ''}
+    </button>
+  `;
+}
+
+function renderItemRow(item) {
+  const repeats = item.repeat && item.repeat !== 'none';
+  const tags = [item.assignee, repeats ? REPEAT_LABELS[item.repeat] : ''].filter(Boolean).join(', ');
+  return `
+    <div class="item-row ${item.done ? 'done' : ''}" draggable="${!repeats}" data-item-id="${item.id}" data-item-date="${esc(item.date)}" data-color="${esc(item.color || 'default')}">
+      <span class="item-time">${esc(item.time)}</span>
+      <button type="button" class="check ${item.done ? 'on' : ''}" data-toggle="${item.id}" data-occ-date="${esc(item.date)}" aria-pressed="${item.done}" aria-label="Done: ${esc(item.title)}">${CHECK_ICON}</button>
+      <div class="item-content" role="button" tabindex="0">
+        <span class="item-title"><i class="item-swatch"></i>${esc(item.title)}</span>
+        ${tags ? `<span class="item-tags">${esc(tags)}</span>` : ''}
         ${item.notes ? `<span class="item-note">${esc(item.notes)}</span>` : ''}
       </div>
     </div>
@@ -991,6 +892,8 @@ function bindItemEvents(container) {
           })
         });
       } catch (err) {
+        item.done = !item.done;
+        render();
         showToast(err.message, 'error');
       }
     });
@@ -1016,6 +919,28 @@ function bindItemEvents(container) {
       if (ev) openDateModal(ev);
     });
   });
+}
+
+async function quickAdd(form, date) {
+  const input = form.querySelector('input');
+  const parsed = parseQuickInput(input.value);
+  if (!parsed.title) return;
+  const typed = input.value;
+  input.value = '';
+  try {
+    await api(`${spaceBase()}/items`, {
+      method: 'POST',
+      body: JSON.stringify({
+        ...parsed,
+        date,
+        assignee: state.memberFilter !== 'all' ? state.memberFilter : ''
+      })
+    });
+    await loadData();
+  } catch (err) {
+    if (input.isConnected && !input.value) input.value = typed;
+    showToast(err.message, 'error');
+  }
 }
 
 function renderWeek() {
@@ -1052,35 +977,21 @@ function renderWeek() {
     .map((d) => {
       const iso = toIso(d);
       const isToday = iso === todayIso;
-      const isWeekend = d.getDay() === 0 || d.getDay() === 6;
       const dayItems = getFilteredItems().filter((i) => i.date === iso);
       const dayDates = datesForDay(d);
 
       return `
-        <div class="day-col ${isToday ? 'today' : ''} ${isWeekend ? 'weekend' : ''} ${iso !== state.selectedDate ? 'mobile-hidden' : ''}" data-col-date="${iso}">
+        <div class="day-col ${isToday ? 'today' : ''} ${d.getDay() === 0 ? 'sunday' : ''} ${iso !== state.selectedDate ? 'mobile-hidden' : ''}" data-col-date="${iso}">
           <div class="day-col-head">
-            <div class="day-col-label">
-              <span class="day-name">${DAYS_SHORT[d.getDay()]}</span>
-              <span class="day-num">${d.getDate()}</span>
-            </div>
-            <button class="col-add-btn" data-add-for="${iso}" aria-label="Dodaj">+</button>
+            <span><span class="day-num">${d.getDate()}</span><span class="day-name">${DAYS_SHORT[d.getDay()]}</span></span>
+            <button type="button" class="icon-btn col-add-btn" data-add-for="${iso}" aria-label="Add task on ${d.getDate()} ${MONTHS[d.getMonth()]}"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>
           </div>
           <div class="day-col-body">
-            ${dayDates
-              .map(
-                (ev) => `
-                <div class="date-pill" data-date-id="${ev.id}">
-                  <span>${CAT_EMOJI[ev.category] || '⭐'}</span>
-                  <span class="date-pill-title">${esc(ev.title)}</span>
-                  ${ev.age ? `<span class="date-pill-age">${ev.age}</span>` : ''}
-                </div>
-              `
-              )
-              .join('')}
+            ${dayDates.map(renderDatePill).join('')}
             ${dayItems.map(renderItemRow).join('')}
           </div>
-          <form class="quick-add-form" data-quick-date="${iso}">
-            <input class="quick-add-input" placeholder="+ Dodaj" autocomplete="off">
+          <form data-quick-date="${iso}">
+            <input class="week-quick" data-quick="${iso}" placeholder="Add task" aria-label="Quick add on ${d.getDate()} ${MONTHS[d.getMonth()]}" maxlength="200" autocomplete="off">
           </form>
         </div>
       `;
@@ -1093,29 +1004,10 @@ function renderWeek() {
     btn.addEventListener('click', () => openItemModal(null, btn.dataset.addFor));
   });
 
-  grid.querySelectorAll('.quick-add-form').forEach((form) => {
-    form.addEventListener('submit', async (e) => {
+  grid.querySelectorAll('[data-quick-date]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const input = form.querySelector('input');
-      const parsed = parseQuickInput(input.value);
-      if (!parsed.title) return;
-      input.value = '';
-      try {
-        const created = await api(`${spaceBase()}/items`, {
-          method: 'POST',
-          body: JSON.stringify({
-            date: form.dataset.quickDate,
-            title: parsed.title,
-            time: parsed.time,
-            color: 'default'
-          })
-        });
-        state.items.push(created);
-        sortItems();
-        renderWeek();
-      } catch (err) {
-        showToast(err.message, 'error');
-      }
+      quickAdd(form, form.dataset.quickDate);
     });
   });
 
@@ -1132,6 +1024,7 @@ function renderWeek() {
       const targetDate = col.dataset.colDate;
       const item = state.items.find((i) => i.id === id);
       if (!item || item.date === targetDate || (item.repeat && item.repeat !== 'none')) return;
+      const previousDate = item.date;
       item.date = targetDate;
       sortItems();
       renderWeek();
@@ -1141,6 +1034,9 @@ function renderWeek() {
           body: JSON.stringify({ date: targetDate })
         });
       } catch (err) {
+        item.date = previousDate;
+        sortItems();
+        render();
         showToast(err.message, 'error');
       }
     });
@@ -1159,20 +1055,26 @@ function renderMonth() {
       const dayItems = getFilteredItems().filter((i) => i.date === iso);
       const dayDates = datesForDay(d);
 
+      const classes = [
+        'month-cell',
+        d.getMonth() !== curMonth && 'other-month',
+        d.getDay() === 0 && 'sunday',
+        iso === todayIso && 'today',
+        iso === state.selectedDate && 'selected'
+      ].filter(Boolean).join(' ');
+      const label = `${d.getDate()} ${MONTHS[d.getMonth()]}, ${plural(dayItems.length, 'task')}`;
       return `
-        <div class="month-cell ${d.getMonth() !== curMonth ? 'other-month' : ''} ${iso === todayIso ? 'today' : ''} ${iso === state.selectedDate ? 'selected' : ''}" data-month-day="${iso}">
-          <div class="month-cell-top">
+        <button type="button" class="${classes}" data-month-day="${iso}" aria-label="${label}" aria-pressed="${iso === state.selectedDate}">
+          <span class="month-cell-top">
             <span class="month-day-num">${d.getDate()}</span>
-            <span class="month-cell-dates">${dayDates.map((ev) => CAT_EMOJI[ev.category] || '⭐').join('')}</span>
-          </div>
+            <span>${dayDates.map((ev) => CAT_EMOJI[ev.category] || '⭐').join('')}</span>
+          </span>
           ${dayItems
             .slice(0, 3)
-            .map(
-              (i) => `<div class="month-mini-item ${i.done ? 'done' : ''}">${i.time ? `${i.time} ` : ''}${esc(i.title)}</div>`
-            )
+            .map((i) => `<span class="month-item item-row ${i.done ? 'done' : ''}" data-color="${esc(i.color)}">${esc(i.title)}</span>`)
             .join('')}
-          ${dayItems.length > 3 ? `<div class="month-more">+${dayItems.length - 3}</div>` : ''}
-        </div>
+          ${dayItems.length > 3 ? `<span class="month-more">${dayItems.length - 3} more</span>` : ''}
+        </button>
       `;
     })
     .join('');
@@ -1181,6 +1083,7 @@ function renderMonth() {
     cell.addEventListener('click', () => {
       state.selectedDate = cell.dataset.monthDay;
       renderMonth();
+      document.querySelector('.month-cell.selected')?.focus({ preventScroll: true });
     });
   });
 
@@ -1192,33 +1095,19 @@ function renderDayPanel() {
   const d = fromIso(state.selectedDate);
   const dayItems = getFilteredItems().filter((i) => i.date === state.selectedDate);
   const dayDates = datesForDay(d);
-  const label = `${DAYS_SHORT[d.getDay()]}, ${d.getDate()} ${MONTHS_GEN[d.getMonth()]}`;
+  const label = `${DAYS_SHORT[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]}`;
 
   panel.innerHTML = `
-    <div class="day-panel-head">
+    <div class="panel-head">
       <h2>${label}</h2>
-      <button class="btn-secondary btn-sm" id="panelAddDate">+ Data</button>
+      <button type="button" class="link-btn" id="panelAddDate">Add date</button>
     </div>
-    ${
-      dayDates.length
-        ? `<div class="panel-list">${dayDates
-            .map(
-              (ev) => `
-            <div class="date-pill" data-date-id="${ev.id}">
-              <span>${CAT_EMOJI[ev.category] || '⭐'}</span>
-              <span class="date-pill-title">${esc(ev.title)}</span>
-              ${ev.age ? `<span class="date-pill-age">${ev.age}</span>` : ''}
-            </div>
-          `
-            )
-            .join('')}</div>`
-        : ''
-    }
-    <div class="panel-list">
-      ${dayItems.length ? dayItems.map(renderItemRow).join('') : '<div class="empty-line" style="padding:14px 4px">No tasks for this day</div>'}
+    <div class="stack">${dayDates.map(renderDatePill).join('')}</div>
+    <div class="item-list">
+      ${dayItems.length ? dayItems.map(renderItemRow).join('') : '<p class="empty-line">No tasks on this day.</p>'}
     </div>
-    <form class="quick-add-form" id="panelQuickAdd" style="padding:0">
-      <input class="input" placeholder="+ Quick add (e.g. 18:00 Gym)" maxlength="200" autocomplete="off">
+    <form class="quick-add" id="panelQuickAdd">
+      <input class="input" data-quick="panel" placeholder="Add a task" aria-label="Add a task on this day" maxlength="200" autocomplete="off">
     </form>
   `;
 
@@ -1228,28 +1117,9 @@ function renderDayPanel() {
     openDateModal(null, d);
   });
 
-  document.getElementById('panelQuickAdd').addEventListener('submit', async (e) => {
+  document.getElementById('panelQuickAdd').addEventListener('submit', (e) => {
     e.preventDefault();
-    const input = e.target.querySelector('input');
-    const parsed = parseQuickInput(input.value);
-    if (!parsed.title) return;
-    input.value = '';
-    try {
-      const created = await api(`${spaceBase()}/items`, {
-        method: 'POST',
-        body: JSON.stringify({
-          date: state.selectedDate,
-          title: parsed.title,
-          time: parsed.time,
-          color: 'default'
-        })
-      });
-      state.items.push(created);
-      sortItems();
-      renderMonth();
-    } catch (err) {
-      showToast(err.message, 'error');
-    }
+    quickAdd(e.target, state.selectedDate);
   });
 }
 
@@ -1260,31 +1130,19 @@ function renderDates() {
     upcoming = upcoming.filter((ev) => ev.category === state.dateFilter);
   }
 
-  document.querySelectorAll('#dateFilters .filter-btn').forEach((btn) => {
+  document.querySelectorAll('#dateFilters .chip').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.cat === state.dateFilter);
   });
 
   if (upcoming.length === 0) {
-    list.innerHTML = `<div class="empty-line">No saved dates in this category</div>`;
+    list.innerHTML = '<p class="empty-line">No dates here yet.</p>';
     return;
   }
 
   list.innerHTML = upcoming
     .map((ev) => {
-      const cls = ev.daysUntil === 0 ? 'today' : ev.daysUntil <= 14 ? 'soon' : '';
-      return `
-        <div class="date-row" data-edit-date="${ev.id}">
-          <span class="date-row-ico">${CAT_EMOJI[ev.category] || '⭐'}</span>
-          <div class="date-row-main">
-            <div class="date-row-title">
-              <span>${esc(ev.title)}</span>
-              ${ev.age ? `<span class="date-row-age">${ev.age} yrs</span>` : ''}
-            </div>
-            <div class="date-row-sub">${ev.day} ${MONTHS_GEN[ev.month - 1]}${ev.year ? ` ${ev.year}` : ''}${ev.notes ? ` · ${esc(ev.notes)}` : ''}</div>
-          </div>
-          <span class="countdown ${cls}">${countdownText(ev.daysUntil)}</span>
-        </div>
-      `;
+      const when = `${ev.day} ${MONTHS[ev.month - 1]}${ev.year ? ` ${ev.year}` : ''}`;
+      return renderDateRow(ev, ev.notes ? `${when}, ${ev.notes}` : when, `data-edit-date="${ev.id}"`);
     })
     .join('');
 
@@ -1296,7 +1154,7 @@ function renderDates() {
   });
 }
 
-// HABITS & ROUTINES VIEW
+// STREAKS
 function getActiveHabit() {
   if (!state.habits.length) return null;
   return state.habits.find((h) => h.id === state.activeHabitId) || state.habits[0];
@@ -1310,13 +1168,13 @@ function renderHabits() {
   const active = getActiveHabit();
   if (active) {
     state.activeHabitId = active.id;
-    document.documentElement.style.setProperty('--habit-accent', active.color || '#10b981');
+    document.getElementById('view-habits').style.setProperty('--habit-accent', active.color || DEFAULT_COLOR);
   }
 
   nav.innerHTML = state.habits
     .map(
       (h) => `
-      <button type="button" class="habit-chip ${h.id === state.activeHabitId ? 'active' : ''}" data-habit-id="${esc(h.id)}">
+      <button type="button" class="chip ${h.id === state.activeHabitId ? 'active' : ''}" data-habit-id="${esc(h.id)}">
         <span>${esc(h.icon || '⚡')}</span>
         <span>${esc(h.name)}</span>
       </button>
@@ -1326,8 +1184,7 @@ function renderHabits() {
 
   nav.querySelectorAll('[data-habit-id]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.activeHabitId = btn.dataset.habitId;
-      localStorage.setItem('dp_habit', state.activeHabitId);
+      setActiveHabit(btn.dataset.habitId);
       renderHabits();
     });
   });
@@ -1375,7 +1232,7 @@ function updateHabitCounter() {
   const seconds = totalSec % 60;
 
   document.getElementById('habitDays').textContent = days;
-  document.getElementById('habitDaysLabel').textContent = days === 1 ? 'DAY STREAK' : 'DAYS STREAK';
+  document.getElementById('habitDaysLabel').textContent = days === 1 ? 'day' : 'days';
   document.getElementById('habitTimeStr').textContent =
     `${String(hours).padStart(2, '0')}h ${String(minutes).padStart(2, '0')}m ${String(seconds).padStart(2, '0')}s`;
 
@@ -1392,15 +1249,15 @@ function updateHabitCounter() {
     }
   }
 
-  document.getElementById('achievementsProgress').textContent = `${unlocked} / ${HABIT_ACHIEVEMENTS.length}`;
+  document.getElementById('achievementsProgress').textContent = `${unlocked} of ${HABIT_ACHIEVEMENTS.length}`;
 
   let pct = 100;
   if (nextBadge) {
     const reqMs = nextBadge.reqDays * 86400000;
     pct = Math.min(100, Math.floor((diffMs / reqMs) * 100));
-    document.getElementById('nextBadgeLabel').textContent = `${nextBadge.label} (${nextBadge.icon})`;
+    document.getElementById('nextBadgeLabel').textContent = nextBadge.label;
   } else {
-    document.getElementById('nextBadgeLabel').textContent = 'All badges unlocked! 🏆';
+    document.getElementById('nextBadgeLabel').textContent = 'all reached';
   }
 
   document.getElementById('milestonePercent').textContent = `${pct}%`;
@@ -1417,45 +1274,22 @@ function updateHabitCounter() {
 function renderSummary() {
   const data = state.summaryData;
   if (!data) {
-    document.getElementById('summaryYearKpis').innerHTML = '<div class="empty-line">Loading summary...</div>';
+    document.getElementById('summaryYearKpis').innerHTML = '<p class="empty-line">Loading…</p>';
     return;
   }
 
-  const { year, totals, months, routines, dayActivity } = data;
+  const { year, totals, months } = data;
   const yearPct = totals.tasksTotal ? Math.round((totals.tasksDone / totals.tasksTotal) * 100) : 0;
-  const now = new Date();
-  const isCurrentYear = year === now.getFullYear();
 
   document.getElementById('summaryYearKpis').innerHTML = `
-    <div class="kpi-card">
-      <span class="kpi-label">Tasks in ${year}</span>
-      <div class="kpi-val-row">
-        <span class="kpi-val">${totals.tasksDone} / ${totals.tasksTotal}</span>
-        <span class="kpi-badge">${yearPct}%</span>
-      </div>
-      <div class="stat-pill-bar"><div class="stat-pill-fill" style="width:${yearPct}%"></div></div>
+    <div class="kpi">
+      <strong>${totals.tasksDone} of ${totals.tasksTotal}</strong>
+      <span>tasks done (${yearPct}%)</span>
+      <div class="bar"><div class="bar-fill" style="width:${yearPct}%"></div></div>
     </div>
-    <div class="kpi-card">
-      <span class="kpi-label">Routines completed</span>
-      <div class="kpi-val-row">
-        <span class="kpi-val">${totals.routineCheckins}</span>
-      </div>
-      <span class="kpi-sub">${routines.length ? `${routines.length} tracked routines` : 'No routines yet'}</span>
-    </div>
-    <div class="kpi-card">
-      <span class="kpi-label">Active days this year</span>
-      <div class="kpi-val-row">
-        <span class="kpi-val">${totals.activeDays}</span>
-      </div>
-      <span class="kpi-sub">Days with a completed task or routine</span>
-    </div>
-    <div class="kpi-card">
-      <span class="kpi-label">Important dates &amp; plans</span>
-      <div class="kpi-val-row">
-        <span class="kpi-val">${totals.datesCount}</span>
-      </div>
-      <span class="kpi-sub">${totals.tasksPlanned ? `+ ${totals.tasksPlanned} upcoming tasks` : 'Birthdays, anniversaries & events'}</span>
-    </div>
+    <div class="kpi"><strong>${totals.routineCheckins}</strong><span>routine check-ins</span></div>
+    <div class="kpi"><strong>${totals.activeDays}</strong><span>active days</span></div>
+    <div class="kpi"><strong>${totals.tasksPlanned}</strong><span>tasks still ahead</span></div>
   `;
 
   // 12-Month Bar Chart
@@ -1467,14 +1301,13 @@ function renderSummary() {
   const chartEl = document.getElementById('summaryYearChart');
   chartEl.innerHTML = months
     .map((m) => {
-      const tH = Math.max(4, Math.round((m.tasksDone / maxVal) * 108));
-      const rH = Math.max(4, Math.round((m.routineCheckins / maxVal) * 108));
+      const height = (n) => (n ? Math.max(2, Math.round((n / maxVal) * 100)) : 0);
       return `
-        <button type="button" class="chart-col ${m.month === state.summaryMonth ? 'selected' : ''}" data-pick-month="${m.month}" title="${MONTHS[m.month - 1]}: ${m.tasksDone} tasks, ${m.routineCheckins} routines">
-          <div class="chart-bars">
-            <span class="chart-bar tasks" style="height:${m.tasksDone ? tH : 4}px;opacity:${m.tasksDone ? 1 : 0.2}"></span>
-            <span class="chart-bar routines" style="height:${m.routineCheckins ? rH : 4}px;opacity:${m.routineCheckins ? 1 : 0.2}"></span>
-          </div>
+        <button type="button" class="chart-col ${m.month === state.summaryMonth ? 'selected' : ''}" data-pick-month="${m.month}" title="${MONTHS[m.month - 1]}: ${m.tasksDone} tasks, ${m.routineCheckins} routines" aria-label="${MONTHS[m.month - 1]}: ${m.tasksDone} tasks, ${m.routineCheckins} routines">
+          <span class="chart-bars">
+            <span class="chart-bar tasks" style="height:${height(m.tasksDone)}%"></span>
+            <span class="chart-bar routines" style="height:${height(m.routineCheckins)}%"></span>
+          </span>
           <span class="chart-lbl">${MONTHS_SHORT[m.month - 1]}</span>
         </button>
       `;
@@ -1488,24 +1321,17 @@ function renderSummary() {
     });
   });
 
-  // 12 Month Cards Grid
+  // Month table
   const monthsGrid = document.getElementById('summaryMonthsGrid');
   monthsGrid.innerHTML = months
     .map((m) => {
       const pct = m.tasksTotal ? Math.round((m.tasksDone / m.tasksTotal) * 100) : 0;
-      const isCur = isCurrentYear && m.month === now.getMonth() + 1;
       return `
-        <button type="button" class="month-sum-card ${m.month === state.summaryMonth ? 'selected' : ''} ${isCur ? 'current' : ''}" data-card-month="${m.month}">
-          <div class="month-sum-top">
-            <span class="month-sum-name">${MONTHS[m.month - 1]}</span>
-            <span class="month-sum-pct">${m.tasksTotal ? `${pct}%` : '—'}</span>
-          </div>
-          <div class="stat-pill-bar"><div class="stat-pill-fill" style="width:${pct}%"></div></div>
-          <div class="month-sum-stats">
-            <span>Tasks: <strong>${m.tasksDone} / ${m.tasksTotal}</strong>${m.tasksPlanned ? ` (+${m.tasksPlanned})` : ''}</span>
-            <span>Routines: <strong>${m.routineCheckins}</strong> · Active days: <strong>${m.activeDays}</strong></span>
-            <span>Important dates: <strong>${m.datesCount}</strong></span>
-          </div>
+        <button type="button" class="month-row ${m.month === state.summaryMonth ? 'selected' : ''}" data-card-month="${m.month}">
+          <span>${MONTHS[m.month - 1]}</span>
+          <span class="bar"><span class="bar-fill" style="display:block;width:${pct}%"></span></span>
+          <span>${m.tasksTotal ? `${m.tasksDone} of ${m.tasksTotal}` : '–'}</span>
+          <span>${plural(m.activeDays, 'day')}</span>
         </button>
       `;
     })
@@ -1522,9 +1348,8 @@ function renderSummary() {
 }
 
 function renderSummaryMonthDetail(data) {
-  const { year, months, routines, dayActivity } = data;
+  const { year, routines, dayActivity } = data;
   const m = state.summaryMonth;
-  const mStats = months[m - 1];
   const daysInMonth = new Date(year, m, 0).getDate();
   const firstDowOffset = (new Date(year, m - 1, 1).getDay() + 6) % 7;
 
@@ -1556,86 +1381,41 @@ function renderSummaryMonthDetail(data) {
           const count = r.byMonth[m - 1] || 0;
           const pct = Math.min(100, Math.round((count / Math.max(1, elapsedDays)) * 100));
           return `
-            <div class="detail-routine-item">
-              <div class="detail-routine-top">
-                <span>${esc(r.icon)} ${esc(r.title)}</span>
-                <span>${count} / ${elapsedDays} days (${pct}%)</span>
-              </div>
-              <div class="stat-pill-bar">
-                <div class="stat-pill-fill" style="width:${pct}%;background:${esc(r.color || '#4f46e5')}"></div>
-              </div>
+            <div class="detail-routine">
+              <div><span>${esc(r.icon)} ${esc(r.title)}</span><span>${count} of ${elapsedDays} days</span></div>
+              <div class="bar"><div class="bar-fill" style="width:${pct}%;background:${esc(r.color || DEFAULT_COLOR)}"></div></div>
             </div>
           `;
         })
         .join('')
-    : '<div class="card-sub">No routines defined yet.</div>';
+    : '<p class="hint">No routines yet.</p>';
 
   const monthDates = state.dates
     .filter((ev) => ev.month === m && (ev.recurring || ev.year === year))
     .sort((a, b) => a.day - b.day);
 
   const datesHtml = monthDates.length
-    ? monthDates
-        .map(
-          (ev) => `
-          <div class="today-up-row" data-detail-date="${ev.id}">
-            <span>${CAT_EMOJI[ev.category] || '⭐'}</span>
-            <div class="today-up-main">
-              <div class="today-up-title">${esc(ev.title)}</div>
-              <div class="today-up-date">${ev.day} ${MONTHS_GEN[m - 1]}</div>
-            </div>
-          </div>
-        `
-        )
-        .join('')
-    : '<div class="card-sub">No important dates this month.</div>';
+    ? monthDates.map((ev) => renderDateRow(ev, `${ev.day} ${MONTHS[m - 1]}`, `data-detail-date="${ev.id}"`, false)).join('')
+    : '<p class="hint">No important dates this month.</p>';
 
   const detailEl = document.getElementById('summaryMonthDetail');
   detailEl.innerHTML = `
-    <div class="detail-head">
-      <h3>${MONTHS[m - 1]} ${year}</h3>
-      <button type="button" class="btn-secondary btn-sm" id="openInMonthViewBtn">Kalendarz →</button>
+    <div class="panel-head">
+      <h2>${MONTHS[m - 1]}</h2>
+      <button type="button" class="link-btn" id="openInMonthViewBtn">Open month</button>
     </div>
-
-    <div class="detail-mini-kpis">
-      <div class="detail-mini-kpi">
-        <strong>${mStats.tasksDone}/${mStats.tasksTotal}</strong>
-        <span>Tasks</span>
-      </div>
-      <div class="detail-mini-kpi">
-        <strong>${mStats.routineCheckins}</strong>
-        <span>Routines</span>
-      </div>
-      <div class="detail-mini-kpi">
-        <strong>${mStats.activeDays}</strong>
-        <span>Active days</span>
-      </div>
+    <div class="detail-section">
+      <div class="heat-week"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <div class="heat-grid">${cells.join('')}</div>
     </div>
-
-    <div>
-      <div class="detail-section-title">Daily activity heatmap</div>
-      <div class="month-heatmap-weekdays">
-        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
-      </div>
-      <div class="month-heatmap-grid">${cells.join('')}</div>
-    </div>
-
-    <div>
-      <div class="detail-section-title">Routine consistency</div>
-      <div class="detail-routine-list">${routineHtml}</div>
-    </div>
-
-    <div>
-      <div class="detail-section-title">Important dates (${monthDates.length})</div>
-      <div class="today-upcoming-list">${datesHtml}</div>
-    </div>
+    <div class="detail-section"><h3>Routines</h3>${routineHtml}</div>
+    <div class="detail-section"><h3>Important dates</h3><div class="line-list">${datesHtml}</div></div>
   `;
 
   document.getElementById('openInMonthViewBtn').addEventListener('click', () => {
     state.cursor = new Date(year, m - 1, 1);
     state.selectedDate = `${year}-${String(m).padStart(2, '0')}-01`;
-    state.view = 'month';
-    localStorage.setItem('dp_view', 'month');
+    setView('month');
     loadData();
   });
 
@@ -1647,118 +1427,40 @@ function renderSummaryMonthDetail(data) {
   });
 }
 
-async function downloadDiplomaPNG() {
+async function downloadCertificate() {
   const active = getActiveHabit();
   if (!active) return;
-
-  const diffMs = Math.max(0, Date.now() - new Date(active.startDate).getTime());
-  const days = Math.floor(diffMs / 86400000);
+  const days = daysSince(active.startDate);
+  const color = active.color || DEFAULT_COLOR;
+  const font = (weight, size) => `${weight} ${size}px "Schibsted Grotesk", "Segoe UI", sans-serif`;
 
   const canvas = document.createElement('canvas');
   canvas.width = 1200;
   canvas.height = 760;
   const ctx = canvas.getContext('2d');
-
-  ctx.fillStyle = '#f8fafc';
-  ctx.fillRect(0, 0, 1200, 760);
-
-  const habitColor = active.color || '#10b981';
-  const glowGrad = ctx.createRadialGradient(600, 380, 40, 600, 380, 500);
-  glowGrad.addColorStop(0, habitColor + '22');
-  glowGrad.addColorStop(1, 'transparent');
-  ctx.fillStyle = glowGrad;
-  ctx.fillRect(0, 0, 1200, 760);
-
-  ctx.strokeStyle = habitColor;
-  ctx.lineWidth = 6;
-  ctx.strokeRect(32, 32, 1136, 696);
-  ctx.strokeStyle = '#e2e8f0';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(48, 48, 1104, 664);
-
-  ctx.textAlign = 'center';
-  ctx.font = '64px sans-serif';
-  ctx.fillText(active.icon || '🏆', 600, 134);
-
-  ctx.font = 'bold 38px Inter, Segoe UI, sans-serif';
-  ctx.fillStyle = '#0f172a';
-  ctx.fillText('CERTIFICATE OF ACHIEVEMENT', 600, 198);
-
-  ctx.font = '500 20px Inter, Segoe UI, sans-serif';
-  ctx.fillStyle = '#64748b';
-  ctx.fillText('Congratulations! Your daily consistency is paying off.', 600, 238);
-
-  ctx.strokeStyle = habitColor;
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(460, 268);
-  ctx.lineTo(740, 268);
-  ctx.stroke();
-
-  ctx.font = 'bold 42px Inter, Segoe UI, sans-serif';
-  ctx.fillStyle = habitColor;
-  ctx.fillText(active.name.toUpperCase(), 600, 340);
+  const line = (text, y, weight, size, fill) => {
+    ctx.font = font(weight, size);
+    ctx.fillStyle = fill;
+    ctx.fillText(text, 80, y, 1040);
+  };
 
   ctx.fillStyle = '#ffffff';
-  if (ctx.roundRect) {
-    ctx.beginPath();
-    ctx.roundRect(350, 380, 500, 152, 20);
-    ctx.fill();
-  } else {
-    ctx.fillRect(350, 380, 500, 152);
-  }
-  ctx.strokeStyle = '#e2e8f0';
-  ctx.lineWidth = 2;
-  ctx.stroke();
+  ctx.fillRect(0, 0, 1200, 760);
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, 1200, 24);
+  line(`${active.icon || ''} ${active.name}`.trim(), 140, 700, 48, '#17201b');
+  line(String(days), 470, 800, 320, color);
+  line(days === 1 ? 'day in a row' : 'days in a row', 550, 700, 48, '#17201b');
+  line(`Since ${formatDateTime(active.startDate)}`, 680, 400, 26, '#55625a');
+  ctx.textAlign = 'right';
+  ctx.fillText('DaySchedule', 1120, 680);
 
-  ctx.font = 'bold 76px Inter, Segoe UI, sans-serif';
-  ctx.fillStyle = '#0f172a';
-  ctx.fillText(`${days}`, 600, 470);
-
-  ctx.font = 'bold 17px Inter, Segoe UI, sans-serif';
-  ctx.fillStyle = '#64748b';
-  ctx.fillText(days === 1 ? 'DAY STREAK' : 'DAYS STREAK', 600, 508);
-
-  ctx.font = '18px Inter, Segoe UI, sans-serif';
-  ctx.fillStyle = '#64748b';
-  ctx.fillText(`Since: ${formatDateTime(active.startDate)}`, 600, 588);
-
-  ctx.font = '600 22px Inter, Segoe UI, sans-serif';
-  ctx.fillStyle = '#94a3b8';
-  ctx.fillText('DaySchedule', 600, 676);
-
-  const dataUrl = canvas.toDataURL('image/png', 1.0);
-  const safeName = active.name.replace(/[^a-zA-Z0-9]/g, '_') || 'Challenge';
-  const fileName = `Certificate_${safeName}_${days}Days.png`;
-
-  try {
-    const res = await fetch('/api/download-cert', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ imageBase64: dataUrl, filename: fileName })
-    });
-    if (res.ok) {
-      const blob = await res.blob();
-      const blobUrl = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = blobUrl;
-      link.download = fileName;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
-      showToast('Certificate PNG downloaded');
-      return;
-    }
-  } catch {}
-
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
   const link = document.createElement('a');
-  link.download = fileName;
-  link.href = dataUrl;
-  document.body.appendChild(link);
+  link.href = URL.createObjectURL(blob);
+  link.download = `${active.name.replace(/[^\p{L}\p{N}]+/gu, '_') || 'streak'}_${days}_days.png`;
   link.click();
-  document.body.removeChild(link);
-  showToast('Certificate PNG downloaded');
+  setTimeout(() => URL.revokeObjectURL(link.href), 2000);
 }
 
 function sortItems() {
@@ -1773,7 +1475,7 @@ function sortItems() {
 
 // MODALS
 function openItemModal(item = null, initialDate = null) {
-  document.getElementById('itemModalTitle').textContent = item ? 'Edit Task' : 'New Task';
+  document.getElementById('itemModalTitle').textContent = item ? 'Edit task' : 'New task';
   document.getElementById('itemId').value = item ? item.id : '';
   document.getElementById('itemTitle').value = item ? item.title : '';
   document.getElementById('itemDate').value = item
@@ -1785,23 +1487,21 @@ function openItemModal(item = null, initialDate = null) {
 
   const assigneeEl = document.getElementById('itemAssignee');
   const members = Array.isArray(state.currentSpace.members) ? state.currentSpace.members : [];
+  document.getElementById('itemAssigneeWrap').hidden = !members.length;
   if (members.length > 0) {
-    assigneeEl.hidden = false;
     const currentAssignee = item ? item.assignee || '' : (state.memberFilter !== 'all' ? state.memberFilter : '');
     assigneeEl.innerHTML =
-      `<option value="">Everyone / unassigned</option>` +
+      `<option value="">Everyone</option>` +
       members
-        .map((m) => `<option value="${esc(m)}" ${m === currentAssignee ? 'selected' : ''}>👤 ${esc(m)}</option>`)
+        .map((m) => `<option value="${esc(m)}" ${m === currentAssignee ? 'selected' : ''}>${esc(m)}</option>`)
         .join('');
   } else {
-    assigneeEl.hidden = true;
     assigneeEl.innerHTML = '';
   }
 
   setItemColor(item ? item.color : 'default');
   document.getElementById('deleteItemBtn').hidden = !item;
-  document.getElementById('itemModal').classList.add('open');
-  document.getElementById('itemTitle').focus();
+  openModal('itemModal', 'itemTitle');
 }
 
 function setItemColor(color) {
@@ -1812,17 +1512,17 @@ function setItemColor(color) {
 }
 
 function openRoutineModal(routine = null) {
-  document.getElementById('routineModalTitle').textContent = routine ? 'Edit Routine' : 'New Routine';
+  document.getElementById('routineModalTitle').textContent = routine ? 'Edit routine' : 'New routine';
   document.getElementById('routineId').value = routine ? routine.id : '';
   document.getElementById('routineTitle').value = routine ? routine.title : '';
   document.getElementById('routineIcon').value = routine ? routine.icon || '💧' : '💧';
-  setRoutineColor(routine ? routine.color || '#4f46e5' : '#4f46e5');
+  setRoutineColor(routine ? routine.color || DEFAULT_COLOR : DEFAULT_COLOR);
   document.getElementById('deleteRoutineBtn').hidden = !routine;
 
   const chips = document.getElementById('routineSuggestChips');
   if (!chips.children.length) {
     chips.innerHTML = ROUTINE_ICONS.map(
-      (ic) => `<button type="button" class="suggest-chip-btn" data-r-icon="${ic}">${ic}</button>`
+      (ic) => `<button type="button" class="icon-option" data-r-icon="${ic}">${ic}</button>`
     ).join('');
     chips.querySelectorAll('[data-r-icon]').forEach((b) => {
       b.addEventListener('click', () => {
@@ -1831,12 +1531,11 @@ function openRoutineModal(routine = null) {
     });
   }
 
-  document.getElementById('routineModal').classList.add('open');
-  document.getElementById('routineTitle').focus();
+  openModal('routineModal', 'routineTitle');
 }
 
 function setRoutineColor(hex) {
-  state.routineColor = hex || '#4f46e5';
+  state.routineColor = hex || DEFAULT_COLOR;
   document.querySelectorAll('#routineColorPicker .color-dot').forEach((d) => {
     d.classList.toggle('active', d.dataset.hex === state.routineColor);
   });
@@ -1844,7 +1543,7 @@ function setRoutineColor(hex) {
 
 function openDateModal(ev = null, refDate = null) {
   const d = refDate || fromIso(state.selectedDate);
-  document.getElementById('dateModalTitle').textContent = ev ? 'Edit Date' : 'New Date';
+  document.getElementById('dateModalTitle').textContent = ev ? 'Edit date' : 'New date';
   document.getElementById('dateId').value = ev ? ev.id : '';
   document.getElementById('dateTitle').value = ev ? ev.title : '';
   document.getElementById('dateDay').value = ev ? ev.day : d.getDate();
@@ -1854,8 +1553,7 @@ function openDateModal(ev = null, refDate = null) {
   document.getElementById('dateRecurring').checked = ev ? ev.recurring : true;
   setDateCat(ev ? ev.category : 'birthday');
   document.getElementById('deleteDateBtn').hidden = !ev;
-  document.getElementById('dateModal').classList.add('open');
-  document.getElementById('dateTitle').focus();
+  openModal('dateModal', 'dateTitle');
 }
 
 function setDateCat(cat) {
@@ -1865,32 +1563,17 @@ function setDateCat(cat) {
   });
 }
 
-function updateHabitPreview() {
-  const icon = document.getElementById('habitIconInput').value.trim() || '⚡';
-  const name = document.getElementById('habitName').value.trim() || 'Challenge';
-  document.getElementById('habitIconDisplay').textContent = icon;
-  document.getElementById('habitPreviewIcon').textContent = icon;
-  document.getElementById('habitPreviewName').textContent = name;
-  document.getElementById('habitPreviewChip').style.setProperty('--preview-color', state.habitColor);
-}
-
 function setHabitColor(hex) {
-  state.habitColor = hex || '#10b981';
+  state.habitColor = hex || DEFAULT_COLOR;
   document.querySelectorAll('#habitColorPicker .color-dot').forEach((d) => {
     d.classList.toggle('active', d.dataset.hex === state.habitColor);
   });
-  updateHabitPreview();
 }
 
-function renderHabitIconGrid(category = 'all', query = '') {
+function renderHabitIconGrid(query = '') {
   const grid = document.getElementById('habitIconGrid');
   const q = query.toLowerCase().trim();
-  let list = ALL_ICONS;
-  if (q) {
-    list = ALL_ICONS.filter((ic) => ic.includes(q) || (EMOJI_KEYWORDS[ic] || []).some((k) => k.includes(q)));
-  } else if (category !== 'all' && ICON_CATEGORIES[category]) {
-    list = ICON_CATEGORIES[category];
-  }
+  const list = q ? ALL_ICONS.filter((ic) => (EMOJI_KEYWORDS[ic] || []).some((k) => k.includes(q))) : ALL_ICONS;
   const current = document.getElementById('habitIconInput').value.trim();
   grid.innerHTML = list.length
     ? list
@@ -1899,21 +1582,20 @@ function renderHabitIconGrid(category = 'all', query = '') {
             `<button type="button" class="icon-option ${ic === current ? 'selected' : ''}" data-pick-icon="${ic}">${ic}</button>`
         )
         .join('')
-    : '<div class="empty-line" style="grid-column:1/-1;padding:12px">No matches</div>';
+    : '';
 
   grid.querySelectorAll('[data-pick-icon]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const input = document.getElementById('habitIconInput');
       input.value = btn.dataset.pickIcon;
       input.dataset.userEdited = 'true';
-      document.getElementById('habitIconPopover').hidden = true;
-      updateHabitPreview();
+      toggleIconPopover(false);
     });
   });
 }
 
 function openHabitModal(habit = null) {
-  document.getElementById('habitModalTitle').textContent = habit ? 'Edit Challenge' : 'New Challenge';
+  document.getElementById('habitModalTitle').textContent = habit ? 'Edit streak' : 'New streak';
   document.getElementById('habitId').value = habit ? habit.id : '';
   document.getElementById('habitName').value = habit ? habit.name : '';
   const iconInput = document.getElementById('habitIconInput');
@@ -1921,29 +1603,15 @@ function openHabitModal(habit = null) {
   if (habit) iconInput.dataset.userEdited = 'true';
   else delete iconInput.dataset.userEdited;
 
-  setHabitColor(habit ? habit.color || '#10b981' : '#10b981');
+  setHabitColor(habit ? habit.color || DEFAULT_COLOR : DEFAULT_COLOR);
   document.getElementById('habitStartDate').value = toLocalDateTimeInput(habit ? habit.startDate : new Date());
   document.getElementById('deleteHabitBtn').hidden = !habit;
-  document.getElementById('habitIconPopover').hidden = true;
-
-  const suggestEl = document.getElementById('habitSuggestChips');
-  if (!suggestEl.children.length) {
-    suggestEl.innerHTML = QUICK_ICONS.map(
-      (ic) => `<button type="button" class="suggest-chip-btn" data-suggest-icon="${ic}">${ic}</button>`
-    ).join('');
-    suggestEl.querySelectorAll('[data-suggest-icon]').forEach((b) => {
-      b.addEventListener('click', () => {
-        iconInput.value = b.dataset.suggestIcon;
-        iconInput.dataset.userEdited = 'true';
-        updateHabitPreview();
-      });
-    });
-  }
+  toggleIconPopover(false);
 
   const presetsEl = document.getElementById('habitPresetsGrid');
   if (!presetsEl.children.length) {
     presetsEl.innerHTML = HABIT_PRESETS.map(
-      (p, idx) => `<button type="button" class="preset-btn" data-preset-idx="${idx}">${p.label}</button>`
+      (p, idx) => `<button type="button" class="chip" data-preset-idx="${idx}">${p.name}</button>`
     ).join('');
     presetsEl.querySelectorAll('[data-preset-idx]').forEach((b) => {
       b.addEventListener('click', () => {
@@ -1956,9 +1624,7 @@ function openHabitModal(habit = null) {
     });
   }
 
-  updateHabitPreview();
-  document.getElementById('habitModal').classList.add('open');
-  document.getElementById('habitName').focus();
+  openModal('habitModal', 'habitName');
 }
 
 function setNewSpaceType(type) {
@@ -1990,8 +1656,7 @@ function openSpaceModal(tab = 'create') {
   document.getElementById('joinCode').value = '';
   setNewSpaceType('personal');
   setSpaceTab(tab);
-  document.getElementById('spaceModal').classList.add('open');
-  (tab === 'create' ? document.getElementById('newSpaceName') : document.getElementById('joinCode')).focus();
+  openModal('spaceModal', tab === 'create' ? 'newSpaceName' : 'joinCode');
 }
 
 function setSpaceTab(tab) {
@@ -2004,30 +1669,19 @@ function setSpaceTab(tab) {
 
 function openShareModal() {
   const isOwner = state.currentSpace.role === 'owner';
-  const subEl = document.getElementById('shareModalSub');
-  if (subEl) {
-    subEl.textContent = `Current calendar: ${state.currentSpace.name}`;
-  }
   document.getElementById('shareCodeSection').hidden = !isOwner;
   document.getElementById('shareCodeValue').textContent = state.currentSpace.inviteCode || '—';
   document.getElementById('editSpaceForm').hidden = !isOwner;
-  document.getElementById('editSpaceDivider').hidden = !isOwner;
-  document.getElementById('memberLeaveSection').hidden = isOwner;
-  const demoSec = document.getElementById('demoDataSection');
-  const demoDiv = document.getElementById('demoDataDivider');
-  if (demoSec) demoSec.hidden = !isOwner;
-  if (demoDiv) demoDiv.hidden = !isOwner;
-  const clearBtn = document.getElementById('clearDemoBtn');
-  if (clearBtn) clearBtn.disabled = !state.currentSpace.hasDemoData;
-  const delSpaceBtn = document.getElementById('deleteSpaceBtn');
-  if (delSpaceBtn) delSpaceBtn.hidden = !(isOwner && state.spaces.length > 1);
-  const impBtn = document.getElementById('importSpaceBtn');
-  if (impBtn) impBtn.hidden = !isOwner;
+  document.getElementById('leaveSpaceBtn').hidden = isOwner;
+  document.getElementById('demoDataSection').hidden = !isOwner;
+  document.getElementById('clearDemoBtn').disabled = !state.currentSpace.hasDemoData;
+  document.getElementById('deleteSpaceBtn').hidden = !(isOwner && state.spaces.length > 1);
+  document.getElementById('importSpaceBtn').hidden = !isOwner;
 
   document.getElementById('editSpaceName').value = state.currentSpace.name;
   document.getElementById('editSpaceMembers').value = (state.currentSpace.members || []).join(', ');
   setEditSpaceType(state.currentSpace.type || 'personal');
-  setEditSpaceColor(state.currentSpace.color || '#4f46e5');
+  setEditSpaceColor(state.currentSpace.color || DEFAULT_COLOR);
 
   const usersEl = document.getElementById('joinedUsersList');
   const joined = Array.isArray(state.currentSpace.joinedUsers) ? state.currentSpace.joinedUsers : [];
@@ -2039,9 +1693,9 @@ function openShareModal() {
     .map((u) => {
       const canKick = isOwner && u.role !== 'owner';
       return `
-        <div class="joined-user-row">
-          <span>${esc(u.name)} <span class="joined-role-tag">(${u.role === 'owner' ? 'Owner' : 'Member'})</span></span>
-          ${canKick ? `<button type="button" class="kick-btn" data-kick-uid="${u.id}">Remove</button>` : ''}
+        <div class="line-row">
+          <span class="line-main">${esc(u.name)}<span class="line-sub">${u.role === 'owner' ? 'Owner' : 'Member'}</span></span>
+          ${canKick ? `<button type="button" class="btn-danger" data-kick-uid="${u.id}">Remove</button>` : ''}
         </div>
       `;
     })
@@ -2050,24 +1704,23 @@ function openShareModal() {
   usersEl.querySelectorAll('[data-kick-uid]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const ok = await showConfirm({
-        title: 'Revoke access?',
-        message: 'This user will immediately lose access to this shared calendar.',
-        confirmText: 'Revoke',
-        icon: '🔒'
+        title: 'Remove this person?',
+        message: 'They lose access immediately. The invite code also changes, so the old link stops working.',
+        confirmText: 'Remove'
       });
       if (!ok) return;
       try {
         await api(`${spaceBase()}/users/${btn.dataset.kickUid}`, { method: 'DELETE' });
         await loadData();
         openShareModal();
-        showToast('Access revoked');
+        showToast('Person removed');
       } catch (err) {
         showToast(err.message, 'error');
       }
     });
   });
 
-  document.getElementById('shareModal').classList.add('open');
+  if (!document.getElementById('shareModal').classList.contains('open')) openModal('shareModal');
 }
 
 function setNewSpaceColor(hex) {
@@ -2084,10 +1737,6 @@ function setEditSpaceColor(hex) {
   });
 }
 
-function closeModals() {
-  document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('open'));
-}
-
 async function copyText(text, label) {
   try {
     await navigator.clipboard.writeText(text);
@@ -2097,18 +1746,10 @@ async function copyText(text, label) {
   }
 }
 
-// THEME (Light by default)
-function initTheme() {
-  const saved = localStorage.getItem('dp_theme_v2') || 'light';
-  document.documentElement.dataset.theme = saved;
-  document.getElementById('themeBtn').textContent = saved === 'dark' ? '☀' : '☾';
-}
-
 function toggleTheme() {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
   localStorage.setItem('dp_theme_v2', next);
-  document.getElementById('themeBtn').textContent = next === 'dark' ? '☀' : '☾';
 }
 
 function triggerContextualAdd() {
@@ -2140,8 +1781,7 @@ document.getElementById('rotateInviteBtn').addEventListener('click', async () =>
     title: 'Generate new invite code?',
     message: 'The previous invite link and code will stop working immediately.',
     confirmText: 'Generate',
-    danger: false,
-    icon: '↻'
+    danger: false
   });
   if (!ok) return;
   try {
@@ -2245,8 +1885,7 @@ document.getElementById('leaveSpaceBtn').addEventListener('click', async () => {
   const ok = await showConfirm({
     title: 'Leave this calendar?',
     message: 'You will need a new invite code to rejoin later.',
-    confirmText: 'Leave',
-    icon: '🚪'
+    confirmText: 'Leave'
   });
   if (!ok) return;
   try {
@@ -2259,19 +1898,24 @@ document.getElementById('leaveSpaceBtn').addEventListener('click', async () => {
   }
 });
 
-document.getElementById('prevBtn').addEventListener('click', () => {
-  if (state.view === 'summary') state.summaryYear--;
-  else if (state.view === 'week') state.cursor.setDate(state.cursor.getDate() - 7);
-  else state.cursor.setMonth(state.cursor.getMonth() - 1);
+function movePeriod(step) {
+  const c = state.cursor;
+  if (state.view === 'summary') {
+    state.summaryYear += step;
+  } else if (state.view === 'week') {
+    c.setDate(c.getDate() + 7 * step);
+  } else {
+    // Going through the 1st avoids skipping a month when today is the 31st
+    state.cursor = new Date(c.getFullYear(), c.getMonth() + step, 1);
+    const now = new Date();
+    const isThisMonth = toIso(now).slice(0, 7) === toIso(state.cursor).slice(0, 7);
+    state.selectedDate = toIso(isThisMonth ? now : state.cursor);
+  }
   loadData();
-});
+}
 
-document.getElementById('nextBtn').addEventListener('click', () => {
-  if (state.view === 'summary') state.summaryYear++;
-  else if (state.view === 'week') state.cursor.setDate(state.cursor.getDate() + 7);
-  else state.cursor.setMonth(state.cursor.getMonth() + 1);
-  loadData();
-});
+document.getElementById('prevBtn').addEventListener('click', () => movePeriod(-1));
+document.getElementById('nextBtn').addEventListener('click', () => movePeriod(1));
 
 document.getElementById('todayBtn').addEventListener('click', () => {
   const now = new Date();
@@ -2298,9 +1942,8 @@ document.querySelectorAll('.tab[data-section]').forEach((btn) => {
 
 document.querySelectorAll('#calModeSwitch [data-cal-mode]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    state.view = btn.dataset.calMode;
+    setView(btn.dataset.calMode);
     lastCalendarMode = state.view;
-    localStorage.setItem('dp_view', state.view);
     loadData();
   });
 });
@@ -2309,8 +1952,7 @@ document.getElementById('addBtn').addEventListener('click', triggerContextualAdd
 document.getElementById('addRoutineBtn').addEventListener('click', () => openRoutineModal());
 
 document.getElementById('goToAllDatesBtn').addEventListener('click', () => {
-  state.view = 'dates';
-  localStorage.setItem('dp_view', 'dates');
+  setView('dates');
   render();
 });
 
@@ -2329,27 +1971,7 @@ async function runWithFormLock(form, fn) {
 
 document.getElementById('todayQuickAdd').addEventListener('submit', (e) => {
   e.preventDefault();
-  runWithFormLock(e.target, async () => {
-    const input = e.target.querySelector('input');
-    const parsed = parseQuickInput(input.value);
-    if (!parsed.title) return;
-    try {
-      await api(`${spaceBase()}/items`, {
-        method: 'POST',
-        body: JSON.stringify({
-          date: toIso(new Date()),
-          title: parsed.title,
-          time: parsed.time,
-          assignee: state.memberFilter !== 'all' ? state.memberFilter : '',
-          color: 'default'
-        })
-      });
-      input.value = '';
-      loadData();
-    } catch (err) {
-      showToast(err.message, 'error');
-    }
-  });
+  quickAdd(e.target, toIso(new Date()));
 });
 
 document.getElementById('addFirstHabitBtn').addEventListener('click', () => openHabitModal());
@@ -2357,22 +1979,21 @@ document.getElementById('editHabitBtn').addEventListener('click', () => {
   const active = getActiveHabit();
   if (active) openHabitModal(active);
 });
-document.getElementById('certHabitBtn').addEventListener('click', downloadDiplomaPNG);
-document.getElementById('milestoneCertBtn').addEventListener('click', downloadDiplomaPNG);
+document.getElementById('certHabitBtn').addEventListener('click', downloadCertificate);
+document.getElementById('milestoneCertBtn').addEventListener('click', downloadCertificate);
 
 document.getElementById('resetHabitBtn').addEventListener('click', async () => {
   const active = getActiveHabit();
   if (!active) return;
   const ok = await showConfirm({
-    title: 'Reset streak counter?',
-    message: `Are you sure you want to reset "${active.name}" back to 0 days starting now?`,
-    confirmText: 'Reset',
-    icon: '↺'
+    title: 'Reset this streak?',
+    message: `"${active.name}" starts again from 0 days, now.`,
+    confirmText: 'Reset'
   });
   if (!ok) return;
   try {
     await api(`${spaceBase()}/habits/${encodeURIComponent(active.id)}/reset`, { method: 'POST' });
-    showToast('Counter reset');
+    showToast('Streak reset');
     await loadData();
   } catch (err) {
     showToast(err.message, 'error');
@@ -2381,7 +2002,7 @@ document.getElementById('resetHabitBtn').addEventListener('click', async () => {
 
 document.getElementById('themeBtn').addEventListener('click', toggleTheme);
 
-document.querySelectorAll('#dateFilters .filter-btn').forEach((btn) => {
+document.querySelectorAll('#dateFilters .chip').forEach((btn) => {
   btn.addEventListener('click', () => {
     state.dateFilter = btn.dataset.cat;
     renderDates();
@@ -2409,46 +2030,41 @@ document.getElementById('habitName').addEventListener('input', (e) => {
   if (iconInput.dataset.userEdited !== 'true') {
     iconInput.value = autoMatchIcon(e.target.value);
   }
-  updateHabitPreview();
 });
 
 document.getElementById('habitIconInput').addEventListener('input', (e) => {
   e.target.dataset.userEdited = 'true';
-  updateHabitPreview();
 });
+
+function toggleIconPopover(open) {
+  document.getElementById('habitIconPopover').hidden = !open;
+  document.getElementById('habitIconBtn').setAttribute('aria-expanded', String(open));
+  if (!open) return;
+  document.getElementById('habitIconSearch').value = '';
+  renderHabitIconGrid();
+  document.getElementById('habitIconSearch').focus();
+}
 
 document.getElementById('habitIconBtn').addEventListener('click', () => {
-  const pop = document.getElementById('habitIconPopover');
-  pop.hidden = !pop.hidden;
-  if (!pop.hidden) {
-    document.getElementById('habitIconSearch').value = '';
-    renderHabitIconGrid('all', '');
-    document.getElementById('habitIconSearch').focus();
-  }
+  toggleIconPopover(document.getElementById('habitIconPopover').hidden);
 });
 
-document.getElementById('habitIconSearch').addEventListener('input', (e) => {
-  const activeTab = document.querySelector('#habitIconTabs .icon-tab.active');
-  renderHabitIconGrid(activeTab ? activeTab.dataset.cat : 'all', e.target.value);
-});
-
-document.getElementById('habitIconTabs').addEventListener('click', (e) => {
-  const tab = e.target.closest('.icon-tab');
-  if (!tab) return;
-  document.querySelectorAll('#habitIconTabs .icon-tab').forEach((t) => t.classList.remove('active'));
-  tab.classList.add('active');
-  renderHabitIconGrid(tab.dataset.cat, document.getElementById('habitIconSearch').value);
-});
+document.getElementById('habitIconSearch').addEventListener('input', (e) => renderHabitIconGrid(e.target.value));
 
 document.querySelectorAll('[data-close]').forEach((btn) => {
   btn.addEventListener('click', closeModals);
 });
 
 document.querySelectorAll('.modal-backdrop').forEach((bg) => {
-  bg.addEventListener('click', (e) => {
-    if (e.target === bg) closeModals();
+  bg.addEventListener('mousedown', (e) => {
+    if (e.target !== bg) return;
+    if (bg.id === 'confirmModal') answerConfirm(false);
+    else closeModals();
   });
 });
+
+document.getElementById('confirmOkBtn').addEventListener('click', () => answerConfirm(true));
+document.getElementById('confirmCancelBtn').addEventListener('click', () => answerConfirm(false));
 
 document.getElementById('itemForm').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -2460,7 +2076,7 @@ document.getElementById('itemForm').addEventListener('submit', (e) => {
       date: document.getElementById('itemDate').value,
       time: document.getElementById('itemTime').value,
       repeat: document.getElementById('itemRepeat').value,
-      assignee: assigneeEl && !assigneeEl.hidden ? assigneeEl.value : '',
+      assignee: assigneeEl.value,
       notes: document.getElementById('itemNotes').value.trim(),
       color: state.itemColor
     };
@@ -2525,8 +2141,7 @@ document.getElementById('deleteRoutineBtn').addEventListener('click', async () =
   const ok = await showConfirm({
     title: 'Delete routine?',
     message: 'This routine and its check-in history will be permanently deleted.',
-    confirmText: 'Delete',
-    icon: '🗑️'
+    confirmText: 'Delete'
   });
   if (!ok) return;
   try {
@@ -2600,7 +2215,7 @@ document.getElementById('habitForm').addEventListener('submit', (e) => {
           method: 'PATCH',
           body: JSON.stringify(payload)
         });
-        showToast('Challenge saved');
+        showToast('Streak saved');
       } else {
         const created = await api(`${spaceBase()}/habits`, {
           method: 'POST',
@@ -2608,7 +2223,7 @@ document.getElementById('habitForm').addEventListener('submit', (e) => {
         });
         state.activeHabitId = created.id;
         localStorage.setItem('dp_habit', created.id);
-        showToast('Challenge added');
+        showToast('Streak added');
       }
       closeModals();
       loadData();
@@ -2622,16 +2237,15 @@ document.getElementById('deleteHabitBtn').addEventListener('click', async () => 
   const id = document.getElementById('habitId').value;
   if (!id) return;
   const ok = await showConfirm({
-    title: 'Delete challenge?',
+    title: 'Delete streak?',
     message: 'This streak counter and its progress will be permanently deleted.',
-    confirmText: 'Delete',
-    icon: '🗑️'
+    confirmText: 'Delete'
   });
   if (!ok) return;
   try {
     await api(`${spaceBase()}/habits/${encodeURIComponent(id)}`, { method: 'DELETE' });
     closeModals();
-    showToast('Challenge deleted');
+    showToast('Streak deleted');
     loadData();
   } catch (err) {
     showToast(err.message, 'error');
@@ -2640,26 +2254,37 @@ document.getElementById('deleteHabitBtn').addEventListener('click', async () => 
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    closeModals();
+    if (document.getElementById('confirmModal').classList.contains('open')) answerConfirm(false);
+    else closeModals();
     return;
   }
-  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
-  if (e.key === 'n' || e.key === 'N') {
+  if (document.getElementById('appShell').hidden) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    if (!document.querySelector('.modal-backdrop.open')) openSearchModal();
+    return;
+  }
+  const target = document.activeElement;
+  if ((e.key === 'Enter' || e.key === ' ') && target?.matches('div[role="button"]')) {
+    e.preventDefault();
+    target.click();
+    return;
+  }
+  if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('.modal-backdrop.open')) return;
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName)) return;
+  if (e.key.toLowerCase() === 'n' && state.view !== 'summary') {
     e.preventDefault();
     triggerContextualAdd();
-  } else if (e.key === 'ArrowLeft' && (state.view === 'week' || state.view === 'month' || state.view === 'summary')) {
-    document.getElementById('prevBtn').click();
-  } else if (e.key === 'ArrowRight' && (state.view === 'week' || state.view === 'month' || state.view === 'summary')) {
-    document.getElementById('nextBtn').click();
+  } else if (['week', 'month', 'summary'].includes(state.view)) {
+    if (e.key === 'ArrowLeft') movePeriod(-1);
+    else if (e.key === 'ArrowRight') movePeriod(1);
   }
 });
 
-// Clean up any previously registered Service Worker
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.getRegistrations().then((regs) => {
-    regs.forEach((r) => r.unregister());
-  }).catch(() => {});
-}
+// Coming back to the tab after midnight or sleep must not show yesterday
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && !document.getElementById('appShell').hidden && state.spaceId) loadData(true);
+});
 
 // Live tick for habit counter
 setInterval(() => {
@@ -2713,7 +2338,7 @@ document.getElementById('registerForm').addEventListener('submit', async (e) => 
       document.getElementById('currentUserName').textContent = res.user.name;
       hideAuthGate();
       await bootWorkspace();
-      showToast('Account created!');
+      showToast('Account created');
     } catch (err) {
       errEl.textContent = err.message;
       errEl.hidden = false;
@@ -2745,6 +2370,34 @@ document.getElementById('changePasswordForm').addEventListener('submit', async (
   });
 });
 
+document.getElementById('deleteAccountForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  const errEl = document.getElementById('deleteAccountError');
+  errEl.hidden = true;
+  const ok = await showConfirm({
+    title: 'Delete your account?',
+    message: 'Your account and all calendars you own will be permanently deleted.',
+    confirmText: 'Delete account'
+  });
+  if (!ok) return;
+  await runWithFormLock(form, async () => {
+    try {
+      await api('/api/auth/account', {
+        method: 'DELETE',
+        body: JSON.stringify({ password: document.getElementById('deleteAccountPassword').value })
+      });
+      form.reset();
+      document.getElementById('deleteAccountDetails').open = false;
+      showAuthGate('login');
+      showToast('Account deleted');
+    } catch (err) {
+      errEl.textContent = err.message;
+      errEl.hidden = false;
+    }
+  });
+});
+
 async function handleLogout() {
   try {
     await api('/api/auth/logout', { method: 'POST' });
@@ -2754,22 +2407,22 @@ async function handleLogout() {
 }
 
 document.getElementById('logoutBtn').addEventListener('click', handleLogout);
-document.getElementById('modalLogoutBtn')?.addEventListener('click', handleLogout);
+document.getElementById('modalLogoutBtn').addEventListener('click', handleLogout);
 
 document.getElementById('exportSpaceBtn').addEventListener('click', () => {
   window.location.href = `${spaceBase()}/export`;
 });
 
-document.getElementById('importSpaceBtn')?.addEventListener('click', () => {
+document.getElementById('importSpaceBtn').addEventListener('click', () => {
   document.getElementById('importFileInput')?.click();
 });
 
-document.getElementById('importFileInput')?.addEventListener('change', async (e) => {
+document.getElementById('importFileInput').addEventListener('change', async (e) => {
   const file = e.target.files && e.target.files[0];
   e.target.value = '';
   if (!file) return;
-  if (file.size > 1024 * 1024) {
-    showToast('File is too large (max 1 MB)', 'error');
+  if (file.size > 4 * 1024 * 1024) {
+    showToast('File is too large (max 4 MB)', 'error');
     return;
   }
   let parsed;
@@ -2783,8 +2436,7 @@ document.getElementById('importFileInput')?.addEventListener('change', async (e)
     title: 'Import JSON backup?',
     message: `Items from "${file.name}" will be merged into "${state.currentSpace.name}" (duplicates are skipped).`,
     confirmText: 'Import',
-    danger: false,
-    icon: '📥'
+    danger: false
   });
   if (!ok) return;
   try {
@@ -2802,12 +2454,11 @@ document.getElementById('importFileInput')?.addEventListener('change', async (e)
   }
 });
 
-document.getElementById('deleteSpaceBtn')?.addEventListener('click', async () => {
+document.getElementById('deleteSpaceBtn').addEventListener('click', async () => {
   const ok = await showConfirm({
     title: `Delete "${state.currentSpace.name}"?`,
     message: 'All tasks, routines, important dates, and streak counters in this calendar will be permanently deleted.',
-    confirmText: 'Delete calendar',
-    icon: '🗑️'
+    confirmText: 'Delete calendar'
   });
   if (!ok) return;
   try {
@@ -2822,58 +2473,67 @@ document.getElementById('deleteSpaceBtn')?.addEventListener('click', async () =>
 });
 
 // QUICK SEARCH (Ctrl+K)
-function openSearchModal() {
-  const modal = document.getElementById('searchModal');
+async function openSearchModal() {
   const input = document.getElementById('searchInput');
-  if (!modal || !input) return;
   input.value = '';
   renderSearchResults('');
-  modal.classList.add('open');
-  setTimeout(() => input.focus(), 20);
+  openModal('searchModal', 'searchInput');
+  // The page only holds the visible period, so search loads every task of this calendar
+  try {
+    state.searchItems = await api(`${spaceBase()}/items`);
+    renderSearchResults(input.value);
+  } catch (err) {
+    showToast(err.message, 'error');
+  }
 }
 
 function renderSearchResults(rawQuery) {
   const box = document.getElementById('searchResults');
-  if (!box) return;
   const q = String(rawQuery || '').trim().toLowerCase();
+  const items = state.searchItems || state.items;
   const hits = [];
 
-  for (const it of state.items) {
-    if (!q || it.title.toLowerCase().includes(q) || (it.notes || '').toLowerCase().includes(q)) {
-      hits.push({ kind: 'item', id: it.id, icon: it.done ? '✅' : '📌', title: it.title, meta: `${it.date}${it.time ? ' · ' + it.time : ''}` });
+  if (!q) {
+    box.innerHTML = '<p class="empty-line">Type to search tasks, dates, routines and streaks.</p>';
+    return;
+  }
+
+  for (const it of items) {
+    if (it.title.toLowerCase().includes(q) || (it.notes || '').toLowerCase().includes(q)) {
+      const d = fromIso(it.date);
+      const repeat = REPEAT_LABELS[it.repeat];
+      const when = repeat || `${d.getDate()} ${MONTHS_SHORT[d.getMonth()]} ${d.getFullYear()}`;
+      hits.push({ kind: 'item', ref: it, title: it.title, meta: `${when}${it.time ? `, ${it.time}` : ''}` });
     }
   }
   for (const ev of state.dates) {
-    if (!q || ev.title.toLowerCase().includes(q) || (ev.notes || '').toLowerCase().includes(q)) {
-      hits.push({ kind: 'date', id: ev.id, icon: CAT_EMOJI[ev.category] || '⭐', title: ev.title, meta: `${ev.day} ${MONTHS_SHORT[ev.month - 1]}` });
+    if (ev.title.toLowerCase().includes(q) || (ev.notes || '').toLowerCase().includes(q)) {
+      hits.push({ kind: 'date', ref: ev, title: ev.title, meta: `${ev.day} ${MONTHS_SHORT[ev.month - 1]}` });
     }
   }
   for (const r of state.routines) {
-    if (!q || r.title.toLowerCase().includes(q)) {
-      hits.push({ kind: 'routine', id: r.id, icon: r.icon || '💧', title: r.title, meta: 'Routine' });
+    if (r.title.toLowerCase().includes(q)) {
+      hits.push({ kind: 'routine', ref: r, title: r.title, meta: 'Routine' });
     }
   }
   for (const h of state.habits) {
-    if (!q || h.name.toLowerCase().includes(q)) {
-      hits.push({ kind: 'habit', id: h.id, icon: h.icon || '⚡', title: h.name, meta: 'Streak' });
+    if (h.name.toLowerCase().includes(q)) {
+      hits.push({ kind: 'habit', ref: h, title: h.name, meta: 'Streak' });
     }
   }
 
-  const limited = hits.slice(0, 20);
+  const limited = hits.slice(0, 30);
   if (!limited.length) {
-    box.innerHTML = `<div class="empty-line" style="padding:18px 8px">${q ? 'No matching items found' : 'Start typing to search your calendar'}</div>`;
+    box.innerHTML = '<p class="empty-line">Nothing found.</p>';
     return;
   }
 
   box.innerHTML = limited
     .map(
       (h, idx) => `
-      <button type="button" class="search-row" data-hit-idx="${idx}">
-        <span class="search-row-main">
-          <span>${esc(h.icon)}</span>
-          <span class="search-row-title">${esc(h.title)}</span>
-        </span>
-        <span class="search-row-meta">${esc(h.meta)}</span>
+      <button type="button" class="line-row" data-hit-idx="${idx}">
+        <span class="line-main line-title">${esc(h.title)}</span>
+        <span class="countdown">${esc(h.meta)}</span>
       </button>
     `
     )
@@ -2883,43 +2543,26 @@ function renderSearchResults(rawQuery) {
     btn.addEventListener('click', () => {
       const hit = limited[Number(btn.dataset.hitIdx)];
       closeModals();
-      if (!hit) return;
-      if (hit.kind === 'item') {
-        const it = state.items.find((x) => x.id === hit.id);
-        if (it) openItemModal(it);
-      } else if (hit.kind === 'date') {
-        const ev = state.dates.find((x) => x.id === hit.id);
-        if (ev) openDateModal(ev);
-      } else if (hit.kind === 'routine') {
-        const r = state.routines.find((x) => x.id === hit.id);
-        if (r) openRoutineModal(r);
-      } else if (hit.kind === 'habit') {
-        state.activeHabitId = hit.id;
-        localStorage.setItem('dp_habit', hit.id);
-        state.view = 'habits';
-        localStorage.setItem('dp_view', 'habits');
+      if (hit.kind === 'item') openItemModal(hit.ref);
+      else if (hit.kind === 'date') openDateModal(hit.ref);
+      else if (hit.kind === 'routine') openRoutineModal(hit.ref);
+      else {
+        setActiveHabit(hit.ref.id);
+        setView('habits');
         render();
       }
     });
   });
 }
 
-document.getElementById('searchBtn')?.addEventListener('click', openSearchModal);
-document.getElementById('searchInput')?.addEventListener('input', (e) => renderSearchResults(e.target.value));
-document.addEventListener('keydown', (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-    if (document.getElementById('appShell').hidden) return;
-    e.preventDefault();
-    openSearchModal();
-  }
-});
-
-document.getElementById('seedDemoBtn')?.addEventListener('click', async () => {
+document.getElementById('searchBtn').addEventListener('click', openSearchModal);
+document.getElementById('searchInput').addEventListener('input', (e) => renderSearchResults(e.target.value));
+document.getElementById('seedDemoBtn').addEventListener('click', async () => {
   await seedDemoDataUI();
   closeModals();
 });
 
-document.getElementById('clearDemoBtn')?.addEventListener('click', async () => {
+document.getElementById('clearDemoBtn').addEventListener('click', async () => {
   await clearDemoDataUI();
   closeModals();
 });
@@ -2942,7 +2585,8 @@ async function bootWorkspace() {
 
   const list = await api('/api/spaces');
   state.spaces = list;
-  saveSpaces();
+  state.memberFilter = 'all';
+  saveSpaceId();
 
   const target = list.find((s) => s.id === state.spaceId) || list[0];
   if (target) {
@@ -2952,7 +2596,6 @@ async function bootWorkspace() {
 
 // INIT
 async function init() {
-  initTheme();
   const params = new URLSearchParams(location.search);
   const joinCode = params.get('join') || params.get('c');
   if (joinCode) {

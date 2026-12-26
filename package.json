@@ -1,17 +1,27 @@
 {
   "name": "dayschedule",
   "version": "1.0.0",
-  "description": "Minimalist daily planner, shared calendars, important dates, routines & streak tracker",
-  "author": "Kamil",
+  "description": "Self-hosted planner with shared calendars, routines, streaks and important dates",
+  "author": {
+    "name": "Kamil",
+    "url": "https://github.com/kkamilll"
+  },
   "license": "MIT",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test",
+    "reset-password": "node scripts/reset-password.js"
   },
   "engines": {
-    "node": ">=22.5.0"
+    "node": ">=22.13.0"
   },
   "dependencies": {
     "mongodb": "^7.9.1"
+  },
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kkamilll/DaySchedule.git"
   }
 }
