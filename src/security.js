@@ -36,6 +36,12 @@ function generateCode(len = 12) {
   return out;
 }
 
+async function uniqueInviteCode(store) {
+  let code = generateCode();
+  while (await store.inviteCodeExists(code)) code = generateCode();
+  return code;
+}
+
 function generateSpaceId() {
   return 'sp_' + crypto.randomBytes(8).toString('hex');
 }
@@ -196,7 +202,7 @@ const readBody = (req, maxBytes = 65536) =>
   });
 
 module.exports = {
-  generateCode,
+  uniqueInviteCode,
   generateSpaceId,
   generateHabitId,
   hashPassword,

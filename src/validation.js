@@ -131,16 +131,61 @@ function computeRoutineStreak(datesSet, todayIso) {
   return streak;
 }
 
+// Shared by create, edit and import: fields missing from raw are taken from base.
+// Returns { value } or { error }.
+const NEW_ITEM = { title: '', date: '', time: '', color: 'default', notes: '', assignee: '', repeat: 'none', done: false };
+
+function parseItem(raw, base = NEW_ITEM) {
+  const get = (key) => (raw[key] !== undefined ? raw[key] : base[key]);
+  const value = {
+    date: cleanStr(get('date'), 10),
+    title: cleanStr(get('title'), 200),
+    time: cleanStr(get('time'), 5),
+    color: VALID_COLORS.has(raw.color) ? raw.color : base.color,
+    notes: cleanStr(get('notes'), 400),
+    assignee: cleanStr(get('assignee'), 30),
+    repeat: VALID_REPEATS.has(raw.repeat) ? raw.repeat : base.repeat,
+    done: Boolean(get('done'))
+  };
+  if (!value.title) return { error: 'Title required' };
+  if (!validDate(value.date)) return { error: 'Invalid date' };
+  if (!validTime(value.time)) return { error: 'Invalid time' };
+  return { value };
+}
+
+// The same title and time may be planned twice on one day only for different people
+const itemKey = (i) => [i.date, i.title.toLowerCase(), i.time || '', i.assignee || '', i.repeat].join('|');
+
+const NEW_DATE = { title: '', category: 'birthday', month: null, day: null, year: null, recurring: true, notes: '' };
+
+function parseImportantDate(raw, base = NEW_DATE) {
+  const get = (key) => (raw[key] !== undefined ? raw[key] : base[key]);
+  const year = get('year');
+  const value = {
+    title: cleanStr(get('title'), 120),
+    category: VALID_CATEGORIES.has(raw.category) ? raw.category : base.category,
+    month: Number(get('month')),
+    day: Number(get('day')),
+    year: year === '' || year === null ? null : Number(year),
+    recurring: Boolean(get('recurring')),
+    notes: cleanStr(get('notes'), 400)
+  };
+  if (!value.title) return { error: 'Title required' };
+  if (!Number.isInteger(value.month) || value.month < 1 || value.month > 12) return { error: 'Invalid month' };
+  if (value.year !== null && (!Number.isInteger(value.year) || value.year < 1900 || value.year > 2150)) {
+    return { error: 'Invalid year' };
+  }
+  if (!validDayOfMonth(value.month, value.day, value.year)) return { error: 'Invalid day for selected month' };
+  // Without a year such a date would never show up in the calendar
+  if (!value.recurring && value.year === null) return { error: 'A date that does not repeat needs a year' };
+  return { value };
+}
+
 module.exports = {
-  VALID_COLORS,
-  VALID_CATEGORIES,
-  VALID_REPEATS,
   VALID_SPACE_TYPES,
   cleanStr,
   validEmail,
   validDate,
-  validDayOfMonth,
-  validTime,
   validHex,
   validIsoDate,
   cleanMembers,
@@ -148,6 +193,9 @@ module.exports = {
   offsetIsoDate,
   rangeDays,
   cleanPastDates,
+  parseItem,
+  itemKey,
+  parseImportantDate,
   expandRecurringItems,
   computeRoutineStreak
 };

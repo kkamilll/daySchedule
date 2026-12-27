@@ -788,6 +788,17 @@ button.line-row:hover {
 .bar-fill {
   height: 100%;
   background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+.plan-bar {
+  height: 4px;
+  margin-top: -3px;
+  border-radius: 0;
+}
+
+.list-heading {
+  padding: 28px 2px 8px;
 }
 
 .bar-fill.habit {
@@ -1049,7 +1060,6 @@ button.line-row:hover {
 }
 
 .day-col-body {
-  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -1060,9 +1070,10 @@ button.line-row:hover {
   grid-template-columns: 16px minmax(0, 1fr);
   gap: 0 8px;
   align-items: start;
-  padding: 7px 8px;
+  padding: 7px 8px 7px 11px;
   border-radius: 4px;
   background: color-mix(in srgb, var(--item-c) 14%, var(--page));
+  box-shadow: inset 3px 0 0 var(--item-c);
   font-size: 14px;
 }
 
@@ -1072,6 +1083,7 @@ button.line-row:hover {
 
 .day-col .item-row.done {
   background: var(--tint);
+  box-shadow: inset 3px 0 0 var(--line-strong);
 }
 
 .day-col .check {
@@ -1174,7 +1186,7 @@ button.line-row:hover {
   flex-direction: column;
   gap: 3px;
   min-width: 0;
-  min-height: 112px;
+  min-height: clamp(104px, calc((100dvh - 170px) / 6), 150px);
   padding: 7px;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -1223,9 +1235,10 @@ button.line-row:hover {
 }
 
 .month-item {
-  padding: 1px 5px;
+  padding: 1px 5px 1px 8px;
   border-radius: 3px;
   background: color-mix(in srgb, var(--item-c) 16%, var(--page));
+  box-shadow: inset 3px 0 0 var(--item-c);
   font-size: 12.5px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1235,6 +1248,7 @@ button.line-row:hover {
 
 .month-item.done {
   background: var(--tint);
+  box-shadow: none;
   color: var(--text-2);
   text-decoration: line-through;
 }
@@ -1549,7 +1563,12 @@ button.line-row:hover {
   background: var(--tint);
 }
 
+.month-row.quiet {
+  color: var(--text-2);
+}
+
 .month-row.selected {
+  color: var(--text);
   background: var(--accent-tint);
 }
 
@@ -1810,9 +1829,30 @@ button.line-row:hover {
 }
 
 .settings-group summary {
-  padding: 13px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 4px 13px 0;
   font-weight: 600;
+  list-style: none;
   cursor: pointer;
+}
+
+.settings-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.settings-group summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: solid var(--text-2);
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
+}
+
+.settings-group[open] summary::after {
+  transform: rotate(-135deg);
 }
 
 .settings-group .settings-body {
@@ -2105,8 +2145,28 @@ kbd {
     font-size: 24px;
   }
 
-  .page-tools {
+  /* Tools take their own row only when there is more than the add button */
+  .page-tools:has(#calModeSwitch:not([hidden])),
+  .page-tools:has(#calSubbar:not([hidden])) {
     width: 100%;
+  }
+
+  .filter-group {
+    flex-wrap: nowrap;
+    margin: 0 -16px;
+    padding: 2px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filter-group .chip {
+    flex: none;
+  }
+
+  .modal .filter-group {
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
   }
 
   #addBtn {
@@ -2145,6 +2205,7 @@ kbd {
     flex: none;
     padding: 0;
     background: var(--item-c);
+    box-shadow: none;
     font-size: 0;
   }
 

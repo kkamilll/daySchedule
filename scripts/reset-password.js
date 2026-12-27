@@ -1,7 +1,7 @@
 // Usage: npm run reset-password -- user@example.com
 // Sets a new random password for the account and signs out all of its sessions.
 const crypto = require('crypto');
-const { createStore } = require('../src/db');
+const { createStore } = require('../src/store');
 const { hashPassword } = require('../src/security');
 const { MONGO_URI, DB_PATH } = require('../src/config');
 

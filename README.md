@@ -1,5 +1,7 @@
 # DaySchedule
 
+[![Tests](https://github.com/kkamilll/DaySchedule/actions/workflows/test.yml/badge.svg)](https://github.com/kkamilll/DaySchedule/actions/workflows/test.yml)
+
 A self-hosted planner for one person, a couple, a family or a team: shared calendars, daily routines, streaks and important dates, synced live between devices.
 
 ![DaySchedule, day view](docs/screenshot.png)
@@ -25,7 +27,7 @@ Create an account on the first visit. Data is stored in a local SQLite file.
 
 | Command | Description |
 | --- | --- |
-| `npm test` | API and security tests |
+| `npm test` | API and security tests; set `TEST_MONGO_URI=mongodb://127.0.0.1:27017` to run them on MongoDB |
 | `npm run reset-password -- user@example.com` | Sets a new random password for an account |
 
 ## Configuration
@@ -55,10 +57,11 @@ Node.js, SQLite or MongoDB, frontend in plain JavaScript.
 
 ```
 server.js   entry point
-src/        API, sessions, database
+src/        API routes, sessions, live sync, validation
+src/store/  SQLite and MongoDB
 public/     interface
 scripts/    maintenance commands
-tests/      API and security tests
+tests/      API, security and unit tests
 ```
 
 ## Author and license

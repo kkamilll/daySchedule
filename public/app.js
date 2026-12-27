@@ -161,6 +161,11 @@ function openModal(id, focusId) {
 function closeModals() {
   if (!document.querySelector('.modal-backdrop.open')) return;
   document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('open'));
+  settleConfirm(false);
+  releasePage();
+}
+
+function releasePage() {
   document.getElementById('appShell').inert = false;
   if (returnFocusTo && returnFocusTo.isConnected) returnFocusTo.focus();
   returnFocusTo = null;
@@ -180,7 +185,11 @@ function showConfirm({ title, message = '', confirmText = 'Confirm', danger = tr
 
 function answerConfirm(result) {
   document.getElementById('confirmModal').classList.remove('open');
-  if (!document.querySelector('.modal-backdrop.open')) document.getElementById('appShell').inert = false;
+  if (!document.querySelector('.modal-backdrop.open')) releasePage();
+  settleConfirm(result);
+}
+
+function settleConfirm(result) {
   if (resolveConfirm) resolveConfirm(result);
   resolveConfirm = null;
 }
@@ -320,6 +329,7 @@ function parseQuickInput(raw) {
 function autoMatchIcon(nameText) {
   if (!nameText) return '⚡';
   const text = nameText.toLowerCase().trim();
+  if (/wod[aęy]|water|hydrat/i.test(text)) return '💧';
   if (/alko|piw|wódk|win|drink|trzeźw|beer|wine|sobriety/i.test(text)) return '🍺';
   if (/palen|papieros|fajk|epapier|vape|smok/i.test(text)) return '🚬';
   if (/fast|burger|pizz|frytk|jedzen|food|junk/i.test(text)) return '🍔';
@@ -331,7 +341,7 @@ function autoMatchIcon(nameText) {
   if (/cel|dyskret|privat|prywat|osobist|secret/i.test(text)) return '🔒';
   if (/spor|trening|siłown|gym|bieg|run/i.test(text)) return '🏃';
   if (/medyt|sen|stres|mind|relaks|calm/i.test(text)) return '🧘';
-  if (/woda|zdrow|water|clean/i.test(text)) return '💧';
+  if (/zdrow|clean/i.test(text)) return '💧';
   return '⚡';
 }
 
@@ -372,9 +382,7 @@ function setAuthTab(tab) {
   document.getElementById('registerForm').hidden = tab !== 'register';
   document.getElementById('loginError').hidden = true;
   document.getElementById('registerError').hidden = true;
-  setTimeout(() => {
-    (tab === 'login' ? document.getElementById('loginEmail') : document.getElementById('regName')).focus();
-  }, 30);
+  document.getElementById(tab === 'login' ? 'loginEmail' : 'regName').focus();
 }
 
 function showAuthGate(defaultTab = 'login') {
@@ -388,11 +396,8 @@ function showAuthGate(defaultTab = 'login') {
   state.routines = [];
   state.spaces = [];
   state.summaryData = null;
-  try {
-    localStorage.removeItem('dp_spaces'); // left over from older versions
-    localStorage.removeItem('dp_space');
-    localStorage.removeItem('dp_habit');
-  } catch { /* ignore storage errors */ }
+  localStorage.removeItem('dp_space');
+  localStorage.removeItem('dp_habit');
   document.getElementById('appShell').hidden = true;
   document.getElementById('authGate').hidden = false;
   document.getElementById('loginPassword').value = '';
@@ -690,15 +695,18 @@ function renderRoutinesInto(containerEl, todayIso) {
 
   containerEl.querySelectorAll('[data-toggle-routine]').forEach((btn) => {
     btn.addEventListener('click', async () => {
+      btn.disabled = true; // a second click would undo the first
       try {
         const id = Number(btn.dataset.toggleRoutine);
         await api(`${spaceBase()}/routines/${id}/toggle`, {
           method: 'POST',
           body: JSON.stringify({ date: todayIso, today: todayIso })
         });
-        loadData(true);
+        await loadData(true);
       } catch (err) {
         showToast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
       }
     });
   });
@@ -769,6 +777,9 @@ function renderToday() {
   const doneItems = todayItems.filter((i) => i.done).length;
   const doneRoutines = state.routines.filter((r) => r.doneToday).length;
   document.getElementById('todayTally').textContent = todayItems.length ? `${doneItems} of ${todayItems.length} done` : '';
+  const planBar = document.getElementById('todayProgress');
+  planBar.hidden = !todayItems.length;
+  planBar.firstElementChild.style.width = todayItems.length ? `${(doneItems / todayItems.length) * 100}%` : '0';
   document.getElementById('routineTally').textContent = state.routines.length ? `${doneRoutines} of ${state.routines.length} done` : '';
 
   const streaksEl = document.getElementById('todayStreaks');
@@ -1125,26 +1136,29 @@ function renderDayPanel() {
 
 function renderDates() {
   const list = document.getElementById('datesList');
-  let upcoming = computeUpcoming();
-  if (state.dateFilter !== 'all') {
-    upcoming = upcoming.filter((ev) => ev.category === state.dateFilter);
-  }
+  const inFilter = (ev) => state.dateFilter === 'all' || ev.category === state.dateFilter;
+  const upcoming = computeUpcoming().filter(inFilter);
+  const upcomingIds = new Set(upcoming.map((ev) => ev.id));
+  const past = state.dates
+    .filter((ev) => inFilter(ev) && !upcomingIds.has(ev.id))
+    .sort((a, b) => b.year - a.year || b.month - a.month || b.day - a.day);
 
   document.querySelectorAll('#dateFilters .chip').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.cat === state.dateFilter);
   });
 
-  if (upcoming.length === 0) {
+  if (!upcoming.length && !past.length) {
     list.innerHTML = '<p class="empty-line">No dates here yet.</p>';
     return;
   }
 
-  list.innerHTML = upcoming
-    .map((ev) => {
-      const when = `${ev.day} ${MONTHS[ev.month - 1]}${ev.year ? ` ${ev.year}` : ''}`;
-      return renderDateRow(ev, ev.notes ? `${when}, ${ev.notes}` : when, `data-edit-date="${ev.id}"`);
-    })
-    .join('');
+  const row = (ev, withCountdown) => {
+    const when = `${ev.day} ${MONTHS[ev.month - 1]}${ev.year ? ` ${ev.year}` : ''}`;
+    return renderDateRow(ev, ev.notes ? `${when}, ${ev.notes}` : when, `data-edit-date="${ev.id}"`, withCountdown);
+  };
+  list.innerHTML =
+    upcoming.map((ev) => row(ev, true)).join('') +
+    (past.length ? `<h2 class="list-heading">Past</h2>${past.map((ev) => row(ev, false)).join('')}` : '');
 
   list.querySelectorAll('[data-edit-date]').forEach((row) => {
     row.addEventListener('click', () => {
@@ -1278,7 +1292,7 @@ function renderSummary() {
     return;
   }
 
-  const { year, totals, months } = data;
+  const { totals, months } = data;
   const yearPct = totals.tasksTotal ? Math.round((totals.tasksDone / totals.tasksTotal) * 100) : 0;
 
   document.getElementById('summaryYearKpis').innerHTML = `
@@ -1327,7 +1341,7 @@ function renderSummary() {
     .map((m) => {
       const pct = m.tasksTotal ? Math.round((m.tasksDone / m.tasksTotal) * 100) : 0;
       return `
-        <button type="button" class="month-row ${m.month === state.summaryMonth ? 'selected' : ''}" data-card-month="${m.month}">
+        <button type="button" class="month-row ${m.month === state.summaryMonth ? 'selected' : ''} ${m.tasksTotal || m.activeDays ? '' : 'quiet'}" data-card-month="${m.month}">
           <span>${MONTHS[m.month - 1]}</span>
           <span class="bar"><span class="bar-fill" style="display:block;width:${pct}%"></span></span>
           <span>${m.tasksTotal ? `${m.tasksDone} of ${m.tasksTotal}` : '–'}</span>
@@ -1486,7 +1500,9 @@ function openItemModal(item = null, initialDate = null) {
   document.getElementById('itemNotes').value = item ? item.notes || '' : '';
 
   const assigneeEl = document.getElementById('itemAssignee');
-  const members = Array.isArray(state.currentSpace.members) ? state.currentSpace.members : [];
+  const members = [...(state.currentSpace.members || [])];
+  // Someone taken off the list keeps the tasks already assigned to them
+  if (item && item.assignee && !members.includes(item.assignee)) members.push(item.assignee);
   document.getElementById('itemAssigneeWrap').hidden = !members.length;
   if (members.length > 0) {
     const currentAssignee = item ? item.assignee || '' : (state.memberFilter !== 'all' ? state.memberFilter : '');
@@ -1542,7 +1558,7 @@ function setRoutineColor(hex) {
 }
 
 function openDateModal(ev = null, refDate = null) {
-  const d = refDate || fromIso(state.selectedDate);
+  const d = refDate || new Date();
   document.getElementById('dateModalTitle').textContent = ev ? 'Edit date' : 'New date';
   document.getElementById('dateId').value = ev ? ev.id : '';
   document.getElementById('dateTitle').value = ev ? ev.title : '';
@@ -1551,9 +1567,17 @@ function openDateModal(ev = null, refDate = null) {
   document.getElementById('dateYear').value = ev && ev.year ? ev.year : '';
   document.getElementById('dateNotes').value = ev ? ev.notes || '' : '';
   document.getElementById('dateRecurring').checked = ev ? ev.recurring : true;
+  syncDateYear();
   setDateCat(ev ? ev.category : 'birthday');
   document.getElementById('deleteDateBtn').hidden = !ev;
   openModal('dateModal', 'dateTitle');
+}
+
+// A date that happens once needs a year, a yearly one does not
+function syncDateYear() {
+  const yearEl = document.getElementById('dateYear');
+  yearEl.required = !document.getElementById('dateRecurring').checked;
+  yearEl.placeholder = yearEl.required ? 'Required' : 'Optional';
 }
 
 function setDateCat(cat) {
@@ -1944,6 +1968,9 @@ document.querySelectorAll('#calModeSwitch [data-cal-mode]').forEach((btn) => {
   btn.addEventListener('click', () => {
     setView(btn.dataset.calMode);
     lastCalendarMode = state.view;
+    // Week and Month open on the day picked last; Today always returns to today
+    if (state.view === 'today') state.selectedDate = toIso(new Date());
+    state.cursor = fromIso(state.selectedDate);
     loadData();
   });
 });
@@ -2020,6 +2047,8 @@ document.querySelectorAll('#routineColorPicker .color-dot').forEach((dot) => {
 document.querySelectorAll('#dateCatPicker .cat-btn').forEach((btn) => {
   btn.addEventListener('click', () => setDateCat(btn.dataset.cat));
 });
+
+document.getElementById('dateRecurring').addEventListener('change', syncDateYear);
 
 document.querySelectorAll('#habitColorPicker .color-dot').forEach((dot) => {
   dot.addEventListener('click', () => setHabitColor(dot.dataset.hex));
@@ -2099,6 +2128,15 @@ document.getElementById('itemForm').addEventListener('submit', (e) => {
 document.getElementById('deleteItemBtn').addEventListener('click', async () => {
   const id = document.getElementById('itemId').value;
   if (!id) return;
+  const item = [...state.items, ...(state.searchItems || [])].find((i) => i.id === Number(id));
+  if (item && item.repeat !== 'none') {
+    const ok = await showConfirm({
+      title: 'Delete the whole series?',
+      message: `"${item.title}" repeats. Every occurrence and its history will be deleted.`,
+      confirmText: 'Delete series'
+    });
+    if (!ok) return;
+  }
   try {
     await api(`${spaceBase()}/items/${id}`, { method: 'DELETE' });
     closeModals();
@@ -2187,6 +2225,12 @@ document.getElementById('dateForm').addEventListener('submit', (e) => {
 document.getElementById('deleteDateBtn').addEventListener('click', async () => {
   const id = document.getElementById('dateId').value;
   if (!id) return;
+  const ok = await showConfirm({
+    title: 'Delete this date?',
+    message: `"${document.getElementById('dateTitle').value}" will be permanently deleted.`,
+    confirmText: 'Delete'
+  });
+  if (!ok) return;
   try {
     await api(`${spaceBase()}/dates/${id}`, { method: 'DELETE' });
     closeModals();
@@ -2286,8 +2330,14 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden && !document.getElementById('appShell').hidden && state.spaceId) loadData(true);
 });
 
-// Live tick for habit counter
+// Live tick for the streak counter; also redraws the page when a new day starts
+let renderedDay = toIso(new Date());
 setInterval(() => {
+  const today = toIso(new Date());
+  if (today !== renderedDay) {
+    renderedDay = today;
+    if (!document.getElementById('appShell').hidden && state.spaceId) loadData(true);
+  }
   if (state.view === 'habits' && state.habits.length) {
     updateHabitCounter();
   }
@@ -2597,7 +2647,7 @@ async function bootWorkspace() {
 // INIT
 async function init() {
   const params = new URLSearchParams(location.search);
-  const joinCode = params.get('join') || params.get('c');
+  const joinCode = params.get('join');
   if (joinCode) {
     sessionStorage.setItem('ds_pending_join', joinCode.trim().toUpperCase());
     history.replaceState({}, '', location.pathname);
