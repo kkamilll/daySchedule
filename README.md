@@ -6,33 +6,31 @@ A self-hosted planner for one person, a couple, a family or a team: shared calen
 
 ## Features
 
-- Day, week and month views with recurring tasks, quick add and search (`Ctrl+K`)
-- Shared calendars with invite codes, task assignment and live sync
-- Daily routines, streak counters with milestones, and a yearly summary
-- Birthdays and anniversaries with countdowns
-- JSON backup and restore, light and dark theme, mobile layout
+- **Calendar:** day, week and month views, recurring tasks, quick add and search (`Ctrl+K`)
+- **Sharing:** shared calendars with invite codes, task assignment and live sync
+- **Habits:** daily routines, streak counters with milestones, yearly summary
+- **Dates:** birthdays and anniversaries with countdowns
+- **Comfort:** JSON backup and restore, light and dark theme, mobile layout
 
-## Quick start
+## Getting started
 
 Requires Node.js 22.13 or newer.
 
 ```bash
-git clone https://github.com/kkamilll/DaySchedule.git
-cd DaySchedule
 npm install
-npm start
+npm start    # http://localhost:3000
 ```
 
-Open http://localhost:3000 and create an account. Data is stored in a local SQLite file.
+Create an account on the first visit. Data is stored in a local SQLite file.
 
-| Command | Purpose |
+| Command | Description |
 | --- | --- |
-| `npm test` | Run the API and security tests |
-| `npm run reset-password -- user@example.com` | Set a new random password for an account |
+| `npm test` | API and security tests |
+| `npm run reset-password -- user@example.com` | Sets a new random password for an account |
 
 ## Configuration
 
-Set these as environment variables or in a `.env` file (see `.env.example`).
+Set these as environment variables or in a `.env` file (see [`.env.example`](.env.example)).
 
 | Variable | Default | Description |
 | --- | --- | --- |
@@ -51,6 +49,18 @@ The app needs a Node.js server, so static hosts such as GitHub Pages cannot run 
 
 Passwords are hashed with scrypt and session tokens are stored only as hashes. Every calendar request is checked for membership. Requests are rate limited and origin checked, and a strict Content Security Policy is enforced. Please report vulnerabilities privately through GitHub Security Advisories.
 
+## Architecture
+
+Node.js, SQLite or MongoDB, frontend in plain JavaScript.
+
+```
+server.js   entry point
+src/        API, sessions, database
+public/     interface
+scripts/    maintenance commands
+tests/      API and security tests
+```
+
 ## Author and license
 
-Created by [Kamil](https://github.com/kkamilll). Released under the [MIT License](LICENSE). The bundled Schibsted Grotesk font is licensed under the [SIL Open Font License](public/fonts/OFL.txt).
+[Kamil](https://github.com/kkamilll). Released under the [MIT](LICENSE) license. The bundled Schibsted Grotesk font uses the [SIL Open Font License](public/fonts/OFL.txt).
