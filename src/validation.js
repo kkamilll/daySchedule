@@ -1,15 +1,17 @@
-const { MAX_MEMBERS_PER_SPACE } = require('./config');
+const { MAX_MEMBERS_PER_SPACE } = require('./limits');
 
 const VALID_COLORS = new Set(['default', 'indigo', 'rose', 'emerald', 'amber', 'sky']);
 const VALID_CATEGORIES = new Set(['birthday', 'nameday', 'anniversary', 'event']);
 const VALID_REPEATS = new Set(['none', 'daily', 'weekdays', 'weekly', 'monthly']);
 const VALID_SPACE_TYPES = new Set(['personal', 'couple', 'family', 'team']);
 
-const cleanStr = (val, max = 200) => String(val ?? '').trim().slice(0, max);
-const validEmail = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s || ''));
+// JSON may hold an object where text is expected, e.g. {"toString":1}, on which String() throws
+const asText = (val) => (typeof val === 'string' || typeof val === 'number' ? String(val) : '');
+const cleanStr = (val, max = 200) => asText(val).trim().slice(0, max);
+const validEmail = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(asText(s));
 
 const validDate = (s) => {
-  const str = String(s || '');
+  const str = asText(s);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
   const [y, m, d] = str.split('-').map(Number);
   if (y < 1970 || y > 2150 || m < 1 || m > 12 || d < 1 || d > 31) return false;
@@ -23,10 +25,10 @@ const validDayOfMonth = (month, day, year) => {
   return Number.isInteger(day) && day >= 1 && day <= maxDay;
 };
 
-const validTime = (s) => s === '' || /^([01]\d|2[0-3]):[0-5]\d$/.test(String(s));
-const validHex = (s) => /^#[0-9a-fA-F]{6}$/.test(String(s || ''));
+const validTime = (s) => s === '' || /^([01]\d|2[0-3]):[0-5]\d$/.test(asText(s));
+const validHex = (s) => /^#[0-9a-fA-F]{6}$/.test(asText(s));
 const validIsoDate = (s) => {
-  const ms = Date.parse(String(s || ''));
+  const ms = Date.parse(asText(s));
   return !Number.isNaN(ms) && ms >= Date.UTC(1970, 0, 1) && ms <= Date.now() + 120_000;
 };
 
@@ -164,9 +166,9 @@ function parseImportantDate(raw, base = NEW_DATE) {
   const value = {
     title: cleanStr(get('title'), 120),
     category: VALID_CATEGORIES.has(raw.category) ? raw.category : base.category,
-    month: Number(get('month')),
-    day: Number(get('day')),
-    year: year === '' || year === null ? null : Number(year),
+    month: Number(asText(get('month'))),
+    day: Number(asText(get('day'))),
+    year: year === '' || year === null ? null : Number(asText(year)),
     recurring: Boolean(get('recurring')),
     notes: cleanStr(get('notes'), 400)
   };
@@ -183,6 +185,7 @@ function parseImportantDate(raw, base = NEW_DATE) {
 
 module.exports = {
   VALID_SPACE_TYPES,
+  asText,
   cleanStr,
   validEmail,
   validDate,

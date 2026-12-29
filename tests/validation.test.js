@@ -1,7 +1,7 @@
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
 const { validDate, cleanMembers, cleanPastDates, expandRecurringItems, computeRoutineStreak } = require('../src/validation');
-const { hashPassword, verifyPassword, needsRehash } = require('../src/security');
+const { hashPassword, verifyPassword, needsRehash, rateLimitIp } = require('../src/security');
 const crypto = require('node:crypto');
 
 const occurrences = (repeat, date, from, to) =>
@@ -33,6 +33,17 @@ describe('Dates and repetition', () => {
   it('cleans member names and history', () => {
     assert.deepEqual(cleanMembers(' Ann, ben,ANN,, '), ['Ann', 'ben']);
     assert.deepEqual(cleanPastDates(['2026-01-01', '2026-01-01', 'x', 7, '2149-01-01'], 10), ['2026-01-01']);
+  });
+});
+
+describe('Rate limit address', () => {
+  it('groups IPv6 addresses by network and keeps IPv4 as it is', () => {
+    assert.equal(rateLimitIp('203.0.113.7'), '203.0.113.7');
+    assert.equal(rateLimitIp('::ffff:203.0.113.7'), '::ffff:203.0.113.7');
+    assert.equal(rateLimitIp('2001:db8:1:2:aaaa::1'), '2001:db8:1:2::/64');
+    assert.equal(rateLimitIp('2001:0db8:1:2::ffff'), '2001:db8:1:2::/64');
+    assert.equal(rateLimitIp('2001:db8::1'), '2001:db8:0:0::/64');
+    assert.equal(rateLimitIp('unknown'), 'unknown');
   });
 });
 

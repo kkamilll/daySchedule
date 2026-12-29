@@ -1,4 +1,5 @@
 const crypto = require('crypto');
+const net = require('net');
 const { promisify } = require('util');
 const { CLIENT_IP_HEADER } = require('./config');
 
@@ -123,13 +124,26 @@ function checkSameOrigin(req) {
   return true;
 }
 
+// One IPv6 user usually has a whole /64 network, so limits must count the network, not the address
+function rateLimitIp(ip) {
+  if (!net.isIPv6(ip) || ip.includes('.')) return ip;
+  const [head, tail] = ip.split('%')[0].split('::');
+  const groups = head.split(':').filter(Boolean);
+  if (tail !== undefined) {
+    const end = tail.split(':').filter(Boolean);
+    while (groups.length + end.length < 8) groups.push('0');
+    groups.push(...end);
+  }
+  return `${groups.slice(0, 4).map((g) => parseInt(g, 16).toString(16)).join(':')}::/64`;
+}
+
 // X-Forwarded-For is client-controlled, so it is ignored unless a trusted header is configured
 function getClientIp(req) {
   const value = CLIENT_IP_HEADER && req.headers[CLIENT_IP_HEADER];
   if (typeof value === 'string' && value.trim()) {
-    return value.split(',').pop().trim().slice(0, 64);
+    return rateLimitIp(value.split(',').pop().trim().slice(0, 64));
   }
-  return (req.socket && req.socket.remoteAddress) || 'unknown';
+  return rateLimitIp((req.socket && req.socket.remoteAddress) || 'unknown');
 }
 
 const rateBuckets = new Map();
@@ -202,6 +216,7 @@ const readBody = (req, maxBytes = 65536) =>
   });
 
 module.exports = {
+  CSP,
   uniqueInviteCode,
   generateSpaceId,
   generateHabitId,
@@ -212,6 +227,7 @@ module.exports = {
   isHttps,
   headersFor,
   checkSameOrigin,
+  rateLimitIp,
   getClientIp,
   checkRateLimit,
   isRateLimited,

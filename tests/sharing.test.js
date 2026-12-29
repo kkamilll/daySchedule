@@ -49,6 +49,19 @@ describe('Shared calendars', () => {
     await reader.cancel();
   });
 
+  it('limits live connections per person, so one member cannot block the others', async () => {
+    const open = async (cookie) => {
+      const abort = new AbortController();
+      const res = await fetch(`${app.baseUrl}${alice.base}/stream`, { headers: { Cookie: cookie }, signal: abort.signal });
+      return { status: res.status, close: () => abort.abort() };
+    };
+    const streams = [];
+    for (let i = 0; i < 11; i++) streams.push(await open(bob.cookie));
+    streams.push(await open(alice.cookie));
+    assert.deepEqual(streams.map((s) => s.status), [...Array(10).fill(200), 429, 200]);
+    streams.forEach((s) => s.close());
+  });
+
   it('cuts off a removed member: the live stream closes and the old code dies', async () => {
     const { data: before } = await alice.call(alice.base);
     const member = before.joinedUsers.find((u) => u.name === 'Bob');

@@ -51,6 +51,22 @@ describe('Requests and accounts', () => {
     assert.equal(big.status, 413);
   });
 
+  it('answers 4xx when a field holds an object instead of text', async () => {
+    const trap = { toString: 1, valueOf: 1 };
+    const login = await req('/api/auth/login', { method: 'POST', body: { email: trap, password: trap } });
+    assert.equal(login.status, 401);
+    const user = await app.newUser('Tina');
+    for (const [path, body] of [
+      ['/items', { title: trap, date: '2026-01-01' }],
+      ['/items', { title: 'Task', date: trap }],
+      ['/dates', { title: 'Date', month: trap, day: 1 }],
+      ['/dates', { title: 'Date', month: 1, day: 1, year: trap }],
+      ['/habits', { name: 'Streak', startDate: trap }]
+    ]) {
+      assert.equal((await user.call(user.base + path, 'POST', body)).status, 400, JSON.stringify(body));
+    }
+  });
+
   it('serves only files from public/', async () => {
     const page = await fetch(app.baseUrl);
     assert.equal(page.status, 200);

@@ -1,4 +1,4 @@
-const { MAX_ACCOUNTS_PER_SPACE, MAX_SPACES_PER_USER } = require('../config');
+const { MAX_ACCOUNTS_PER_SPACE, MAX_SPACES_PER_USER } = require('../limits');
 const { VALID_SPACE_TYPES, cleanStr, validHex, cleanMembers } = require('../validation');
 const { uniqueInviteCode, generateSpaceId, checkRateLimit, json, readBody } = require('../security');
 const { hasDemoData, seedDemoData, clearDemoData } = require('../demo');

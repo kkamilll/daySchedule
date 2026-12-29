@@ -1,4 +1,4 @@
-const { MAX_DATES_PER_SPACE } = require('../config');
+const { MAX_DATES_PER_SPACE } = require('../limits');
 const { parseImportantDate } = require('../validation');
 const { json, readBody } = require('../security');
 const { broadcast } = require('../live');

@@ -1,4 +1,4 @@
-const { MAX_SSE_PER_SPACE, SSE_MAX_AGE_MS } = require('./config');
+const { MAX_SSE_PER_SPACE, MAX_SSE_PER_USER, SSE_MAX_AGE_MS } = require('./limits');
 const { headersFor, json } = require('./security');
 
 // Live sync (SSE) clients per calendar: spaceId -> Set<{ res, userId, tokenHash }>
@@ -26,7 +26,9 @@ function streamRoutes({ req, res, authUser, code, sub }) {
 
   if (!sseClients.has(code)) sseClients.set(code, new Set());
   const clients = sseClients.get(code);
-  if (clients.size >= MAX_SSE_PER_SPACE) {
+  // The per-person cap keeps one member from taking every connection
+  const own = [...clients].filter((c) => c.userId === authUser.id).length;
+  if (clients.size >= MAX_SSE_PER_SPACE || own >= MAX_SSE_PER_USER) {
     return json(res, 429, { error: 'Too many active connections' });
   }
   res.writeHead(200, headersFor(req, {

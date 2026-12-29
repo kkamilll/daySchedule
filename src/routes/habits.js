@@ -1,4 +1,4 @@
-const { MAX_HISTORY_PER_ENTRY, MAX_HABITS_PER_SPACE } = require('../config');
+const { MAX_HISTORY_PER_ENTRY, MAX_HABITS_PER_SPACE } = require('../limits');
 const { cleanStr, validHex, validIsoDate } = require('../validation');
 const { generateHabitId, json, readBody } = require('../security');
 const { broadcast } = require('../live');

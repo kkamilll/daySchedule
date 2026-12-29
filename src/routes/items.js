@@ -1,4 +1,4 @@
-const { MAX_RANGE_DAYS, MAX_ITEMS_PER_DAY, MAX_ITEMS_PER_SPACE } = require('../config');
+const { MAX_RANGE_DAYS, MAX_ITEMS_PER_DAY, MAX_ITEMS_PER_SPACE } = require('../limits');
 const { validDate, rangeDays, parseItem, itemKey, expandRecurringItems } = require('../validation');
 const { json, readBody } = require('../security');
 const { broadcast } = require('../live');

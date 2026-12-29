@@ -1,5 +1,5 @@
 const { DISABLE_REGISTRATION } = require('../config');
-const { cleanStr, validEmail } = require('../validation');
+const { asText, cleanStr, validEmail } = require('../validation');
 const {
   uniqueInviteCode,
   generateSpaceId,
@@ -38,7 +38,7 @@ async function authRoutes({ req, res, p, ip, store }) {
     const b = await readBody(req, 4096);
     const name = cleanStr(b.name, 50);
     const email = cleanStr(b.email, 120).toLowerCase();
-    const password = String(b.password || '');
+    const password = asText(b.password);
 
     if (!name) return json(res, 400, { error: 'Please enter your name' });
     if (!validEmail(email)) return json(res, 400, { error: 'Please enter a valid email address' });
@@ -80,7 +80,7 @@ async function authRoutes({ req, res, p, ip, store }) {
     }
     const b = await readBody(req, 4096);
     const email = cleanStr(b.email, 120).toLowerCase();
-    const password = String(b.password || '');
+    const password = asText(b.password);
 
     // Per-account cap on failures, for guessing spread over many addresses
     if (isRateLimited('login-fail', email, 50)) {
@@ -128,8 +128,8 @@ async function authRoutes({ req, res, p, ip, store }) {
     const sessionUser = await getAuthUser(store, req);
     if (!sessionUser) return json(res, 401, { error: 'Authentication required' });
     const b = await readBody(req, 4096);
-    const currentPassword = String(b.currentPassword || '');
-    const newPassword = String(b.newPassword || '');
+    const currentPassword = asText(b.currentPassword);
+    const newPassword = asText(b.newPassword);
     if (newPassword.length < 8) return json(res, 400, { error: 'New password must be at least 8 characters' });
     if (newPassword.length > 128) return json(res, 400, { error: 'New password is too long' });
     if (currentPassword === newPassword) return json(res, 400, { error: 'New password must differ from current password' });
@@ -154,7 +154,7 @@ async function authRoutes({ req, res, p, ip, store }) {
     if (!sessionUser) return json(res, 401, { error: 'Authentication required' });
     const b = await readBody(req, 4096);
     const fullUser = await store.getUserById(sessionUser.id);
-    if (!fullUser || !(await verifyPassword(String(b.password || ''), fullUser.password_hash))) {
+    if (!fullUser || !(await verifyPassword(asText(b.password), fullUser.password_hash))) {
       return json(res, 401, { error: 'Password is incorrect' });
     }
     const owned = (await store.listUserSpaces(fullUser.id)).filter((sp) => sp.role === 'owner');

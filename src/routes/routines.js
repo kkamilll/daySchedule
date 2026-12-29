@@ -1,4 +1,4 @@
-const { MAX_HISTORY_PER_ENTRY, MAX_ROUTINES_PER_SPACE } = require('../config');
+const { MAX_HISTORY_PER_ENTRY, MAX_ROUTINES_PER_SPACE } = require('../limits');
 const {
   cleanStr,
   validDate,

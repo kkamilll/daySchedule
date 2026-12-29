@@ -5,7 +5,7 @@ const {
   MAX_DATES_PER_SPACE,
   MAX_HABITS_PER_SPACE,
   MAX_ROUTINES_PER_SPACE
-} = require('../config');
+} = require('../limits');
 const {
   VALID_SPACE_TYPES,
   cleanStr,

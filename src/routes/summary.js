@@ -1,4 +1,4 @@
-const { MAX_HISTORY_PER_ENTRY } = require('../config');
+const { MAX_HISTORY_PER_ENTRY } = require('../limits');
 const { validDate, toIsoDate, expandRecurringItems, computeRoutineStreak } = require('../validation');
 const { json } = require('../security');
 
