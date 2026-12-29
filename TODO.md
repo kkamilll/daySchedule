@@ -1,6 +1,8 @@
 # TODO
 
-## Publikacja
+## Hosting
+
+Kroki: [docs/hosting.md](docs/hosting.md).
 
 - [ ] Włączyć w repo Private vulnerability reporting (Settings > Security)
 - [ ] Założyć darmowy klaster M0 w MongoDB Atlas (silne hasło, 2FA)

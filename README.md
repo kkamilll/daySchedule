@@ -43,9 +43,11 @@ Set these as environment variables or in a `.env` file (see [`.env.example`](.en
 | `DISABLE_REGISTRATION` | `false` | `true` blocks new accounts |
 | `CLIENT_IP_HEADER` | empty | Header in which your proxy passes the visitor's IP, used for rate limiting |
 
-## Deployment
+## Hosting
 
-The app needs a Node.js server, so static hosts such as GitHub Pages cannot run it. `render.yaml` is ready for [Render](https://render.com) with a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster: connect the repository and set `MONGO_URI`.
+Needs a Node.js server: [Render](https://render.com) with a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster (`render.yaml`) or your own server with SQLite.
+
+Step by step: [docs/hosting.md](docs/hosting.md). Open tasks: [TODO.md](TODO.md).
 
 ## Security
 
