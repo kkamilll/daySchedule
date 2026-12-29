@@ -12,7 +12,7 @@ Kroki: [docs/hosting.md](docs/hosting.md).
 
 Przeniesienie danych na hosting: Settings > Backup and data > Export JSON, potem Import JSON na nowym adresie.
 
-## Funkcje
+## Pomysły
 
 - [ ] Zaległe zadania: lista niezrobionych z poprzednich dni i przeniesienie na dziś
 - [ ] Zadania cykliczne: pominięcie lub zmiana jednego wystąpienia, data końca serii
@@ -21,9 +21,6 @@ Przeniesienie danych na hosting: Settings > Backup and data > Export JSON, potem
 - [ ] Reset hasła i potwierdzanie adresu przez e-mail
 - [ ] Instalacja na telefonie (PWA)
 - [ ] Eksport do kalendarza (`.ics`)
-
-## Kod
-
 - [ ] Podzielić `public/app.js` na moduły (widoki, okna, API)
 - [ ] Dodać do repo testy interfejsu w przeglądarce (Playwright)
 - [ ] Import kopii w jednej transakcji, żeby błąd nie zostawiał części danych
