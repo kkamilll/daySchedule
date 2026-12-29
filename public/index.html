@@ -7,10 +7,10 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141816">
   <title>DaySchedule</title>
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/theme.js"></script>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <!-- SIGN IN / REGISTER -->
@@ -249,7 +249,7 @@
           <label class="field"><span class="field-label">Date</span><input class="input" type="date" id="itemDate" required></label>
           <label class="field"><span class="field-label">Time</span><input class="input" type="time" id="itemTime"></label>
         </div>
-        <label class="field"><span class="field-label">Repeat</span><select class="input" id="itemRepeat"><option value="none">Does not repeat</option><option value="daily">Every day</option><option value="weekdays">Weekdays (Mon–Fri)</option><option value="weekly">Every week</option><option value="monthly">Every month</option></select></label>
+        <label class="field"><span class="field-label">Repeat</span><select class="input" id="itemRepeat"><option value="none">Does not repeat</option><option value="daily">Every day</option><option value="weekdays">Weekdays (Mon-Fri)</option><option value="weekly">Every week</option><option value="monthly">Every month</option></select></label>
         <label class="field" id="itemAssigneeWrap" hidden><span class="field-label">Assigned to</span><select class="input" id="itemAssignee"></select></label>
         <label class="field"><span class="field-label">Notes</span><input class="input" id="itemNotes" maxlength="400" autocomplete="off"></label>
         <div class="color-picker" id="itemColorPicker" role="group" aria-label="Color"><button type="button" class="color-dot" data-color="default" aria-label="Default"></button><button type="button" class="color-dot" data-color="indigo" aria-label="Indigo"></button><button type="button" class="color-dot" data-color="rose" aria-label="Rose"></button><button type="button" class="color-dot" data-color="emerald" aria-label="Emerald"></button><button type="button" class="color-dot" data-color="amber" aria-label="Amber"></button><button type="button" class="color-dot" data-color="sky" aria-label="Sky"></button></div>
@@ -449,6 +449,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="/app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

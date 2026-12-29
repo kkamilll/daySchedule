@@ -11,6 +11,7 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test",
+    "build:demo": "node scripts/build-demo.js",
     "reset-password": "node scripts/reset-password.js"
   },
   "engines": {
@@ -22,6 +23,6 @@
   "private": true,
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kkamilll/DaySchedule.git"
+    "url": "git+https://github.com/kkamilll/daySchedule.git"
   }
 }

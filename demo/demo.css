@@ -1,0 +1,25 @@
+.demo-note {
+  margin: 0;
+  padding: 8px 32px;
+  background: var(--accent-tint);
+  font-size: 14px;
+}
+
+.demo-note a {
+  color: inherit;
+}
+
+/* Accounts and invite links need a server */
+#logoutBtn,
+#modalLogoutBtn,
+#copyLinkBtn,
+#passwordChangeDetails,
+#deleteAccountDetails {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .demo-note {
+    padding: 8px 16px;
+  }
+}

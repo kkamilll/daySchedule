@@ -6,7 +6,7 @@ const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'S
 const DAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const DAYS_FULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const CAT_EMOJI = { birthday: '🎂', nameday: '💐', anniversary: '❤️', event: '⭐' };
-const REPEAT_LABELS = { none: '', daily: 'Daily', weekdays: 'Mon–Fri', weekly: 'Weekly', monthly: 'Monthly' };
+const REPEAT_LABELS = { none: '', daily: 'Daily', weekdays: 'Mon-Fri', weekly: 'Weekly', monthly: 'Monthly' };
 const CHECK_ICON = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg>';
 const DEFAULT_COLOR = '#1f6f54';
 const ROUTINE_ICONS = ['💧', '🏃', '📚', '🧘', '🥗', '💊', '🛏️', '💻', '🚶', '✍️'];
@@ -1344,7 +1344,7 @@ function renderSummary() {
         <button type="button" class="month-row ${m.month === state.summaryMonth ? 'selected' : ''} ${m.tasksTotal || m.activeDays ? '' : 'quiet'}" data-card-month="${m.month}">
           <span>${MONTHS[m.month - 1]}</span>
           <span class="bar"><span class="bar-fill" style="display:block;width:${pct}%"></span></span>
-          <span>${m.tasksTotal ? `${m.tasksDone} of ${m.tasksTotal}` : '–'}</span>
+          <span>${m.tasksTotal ? `${m.tasksDone} of ${m.tasksTotal}` : '-'}</span>
           <span>${plural(m.activeDays, 'day')}</span>
         </button>
       `;
@@ -1470,9 +1470,13 @@ async function downloadCertificate() {
   ctx.fillText('DaySchedule', 1120, 680);
 
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+  downloadBlob(blob, `${active.name.replace(/[^\p{L}\p{N}]+/gu, '_') || 'streak'}_${days}_days.png`);
+}
+
+function downloadBlob(blob, filename) {
   const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);
-  link.download = `${active.name.replace(/[^\p{L}\p{N}]+/gu, '_') || 'streak'}_${days}_days.png`;
+  link.download = filename;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 2000);
 }
@@ -2459,8 +2463,14 @@ async function handleLogout() {
 document.getElementById('logoutBtn').addEventListener('click', handleLogout);
 document.getElementById('modalLogoutBtn').addEventListener('click', handleLogout);
 
-document.getElementById('exportSpaceBtn').addEventListener('click', () => {
-  window.location.href = `${spaceBase()}/export`;
+document.getElementById('exportSpaceBtn').addEventListener('click', async () => {
+  try {
+    const backup = await api(`${spaceBase()}/export`);
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+    downloadBlob(blob, `DaySchedule_${state.spaceId}_${toIso(new Date())}.json`);
+  } catch (err) {
+    showToast(err.message, 'error');
+  }
 });
 
 document.getElementById('importSpaceBtn').addEventListener('click', () => {
