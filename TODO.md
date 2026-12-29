@@ -1,18 +1,22 @@
 # TODO
 
-## Funkcje
+## Features
 
-- [ ] Zaległe zadania: przeniesienie niezrobionych na dziś
-- [ ] Zadania cykliczne: pominięcie jednego wystąpienia, data końca serii
-- [ ] Podzadania (lista kroków w zadaniu)
-- [ ] Powiadomienia o zadaniach i rocznicach
-- [ ] Eksport do kalendarza (`.ics`)
-- [ ] Polska wersja językowa
+- [ ] Overdue tasks: move unfinished ones to today
+- [ ] Repeating tasks: skip one occurrence, end date
+- [ ] Subtasks (checklist inside a task)
+- [ ] Reminders for tasks and important dates
+- [ ] Calendar export (`.ics`)
+- [ ] Hand a shared calendar over to another owner
+- [ ] Choice of the first day of the week (now always Monday)
+- [ ] Polish language version
 
-## Do poprawy
+## To improve
 
-- [ ] Import kopii w jednej transakcji, żeby błąd nie zostawiał części danych
-- [ ] Reset hasła przez e-mail (teraz tylko skryptem na serwerze)
-- [ ] Podzielić `public/app.js` na moduły
+- [ ] Import a backup in one transaction, so an error does not leave part of the data
+- [ ] Password reset by email (now only with a script on the server)
+- [ ] Moving tasks between days by touch (drag and drop works only with a mouse)
+- [ ] Two people editing the same task: the last save silently wins
+- [ ] Split `public/app.js` into modules
 
-Hosting i baza danych: [README](README.md#hosting).
+Hosting and database: [README](README.md#hosting).

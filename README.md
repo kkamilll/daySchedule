@@ -1,8 +1,10 @@
 # DaySchedule
 
-[![Tests](https://github.com/kkamilll/DaySchedule/actions/workflows/test.yml/badge.svg)](https://github.com/kkamilll/DaySchedule/actions/workflows/test.yml)
+[![Tests](https://github.com/kkamilll/daySchedule/actions/workflows/test.yml/badge.svg)](https://github.com/kkamilll/daySchedule/actions/workflows/test.yml)
 
 A self-hosted planner for one person, a couple, a family or a team: shared calendars, daily routines, streaks and important dates, synced live between devices.
+
+**[Live demo](https://kkamilll.github.io/daySchedule/)** - sample data, runs entirely in your browser, no account needed.
 
 ![DaySchedule, day view](docs/screenshot.png)
 
@@ -28,6 +30,7 @@ Create an account on the first visit. Data is stored in a local SQLite file.
 | Command | Description |
 | --- | --- |
 | `npm test` | API and security tests; set `TEST_MONGO_URI=mongodb://127.0.0.1:27017` to run them on MongoDB |
+| `npm run build:demo` | Builds the static demo into `dist/` |
 | `npm run reset-password -- user@example.com` | Sets a new random password for an account |
 
 ## Configuration
@@ -47,9 +50,10 @@ Set these as environment variables or in a `.env` file (see [`.env.example`](.en
 
 | | Where | Database | What it takes |
 | --- | --- | --- | --- |
+| **Now** | GitHub Pages (demo only) | none, sample data in the browser | nothing, deployed after each push to `main` |
 | **Now** | Your computer | SQLite | `npm start` |
-| **Can be** | Render | MongoDB Atlas (free cluster) | connect the repository and set `MONGO_URI` (`render.yaml`) |
-| **Can be** | Own server (VPS) | SQLite or MongoDB Atlas | Node.js, a domain and HTTPS (Caddy or Nginx) |
+| **Can be** | Render | MongoDB Atlas | connect the repository and set `MONGO_URI` |
+| **Later** | Own server (VPS) | SQLite or MongoDB | Node.js, a domain and HTTPS (Caddy or Nginx) |
 
 Step by step: [docs/hosting.md](docs/hosting.md). Open tasks: [TODO.md](TODO.md).
 
@@ -66,6 +70,7 @@ server.js   entry point
 src/        API routes, sessions, live sync, validation
 src/store/  SQLite and MongoDB
 public/     interface
+demo/       browser version of the API for the static demo
 scripts/    maintenance commands
 tests/      API, security and unit tests
 ```

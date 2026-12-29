@@ -1,30 +1,33 @@
 # Hosting
 
-The app needs a running Node.js server, so GitHub Pages, Vercel and Netlify cannot host it.
-
 ## Comparison
 
-| | On your computer | Render + MongoDB Atlas | Own server (VPS) |
-| --- | --- | --- | --- |
-| Database | SQLite file | MongoDB Atlas | SQLite file or MongoDB Atlas |
-| Enabled by | empty `MONGO_URI` | `MONGO_URI` set | either |
-| HTTPS | not needed | provided | Caddy or Nginx |
+| | GitHub Pages (demo) | Your computer | Own server (VPS) | Render or similar | Later: several servers |
+| --- | --- | --- | --- | --- | --- |
+| **Database** | none | SQLite | SQLite or MongoDB | MongoDB Atlas | MongoDB |
+| **Where the data is** | in the browser tab, gone after a reload | `dayschedule.db` file | on the server or in Atlas | in Atlas | in Atlas or your own cluster |
+| **HTTPS** | provided | not needed | Caddy or Nginx | provided | load balancer |
+| **Code changes** | none | none | none | none | live sync and rate limits need shared storage, now they live in the memory of one process |
 
-Switching between SQLite (`dayschedule.db`, path in `DB_PATH`) and MongoDB needs no code changes, only `MONGO_URI`. SQLite is enough for one copy of the app on a server with a permanent disk.
+`MONGO_URI` decides about the database: empty means SQLite (path in `DB_PATH`), set means MongoDB. Render's free plan has no permanent disk, so an SQLite file would disappear there after a restart.
 
-Render's free plan has no permanent disk, so an SQLite file would disappear after a restart.
+## Demo on GitHub Pages
 
-## Option A: Render + MongoDB Atlas
+`npm run build:demo` bundles the interface with the API routes and an in-memory store, so no server is needed. The `Demo` workflow publishes it after each push to `main`.
+
+Set once: repository **Settings > Pages > Source: GitHub Actions**.
+
+## Render + MongoDB Atlas
 
 1. Create a free cluster in [MongoDB Atlas](https://www.mongodb.com/atlas), add a database user with a strong password, allow connections from Render in Network Access and copy the connection string.
 2. In [Render](https://render.com) choose **New > Blueprint** and select this repository. The settings come from `render.yaml`.
 3. Paste the connection string as `MONGO_URI`. Never commit it: it contains the password.
 
-## Option B: own server
+## Own server (VPS)
 
 ```bash
-git clone https://github.com/kkamilll/DaySchedule.git
-cd DaySchedule
+git clone https://github.com/kkamilll/daySchedule.git
+cd daySchedule
 cp .env.example .env    # keep HOST=127.0.0.1, set CLIENT_IP_HEADER=x-forwarded-for
 npm ci --omit=dev
 npm start
