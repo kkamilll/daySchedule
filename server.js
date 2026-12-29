@@ -34,7 +34,7 @@ async function main() {
   process.on('SIGINT', shutdown);
 
   server.listen(PORT, HOST, () => {
-    console.log(`DaySchedule: http://localhost:${PORT} [DB: ${store.kind}]`);
+    console.log(`daySchedule: http://localhost:${PORT} [DB: ${store.kind}]`);
   });
 }
 

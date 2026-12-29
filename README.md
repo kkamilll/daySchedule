@@ -1,4 +1,4 @@
-# DaySchedule
+# daySchedule
 
 [![Tests](https://github.com/kkamilll/daySchedule/actions/workflows/test.yml/badge.svg)](https://github.com/kkamilll/daySchedule/actions/workflows/test.yml)
 
@@ -6,7 +6,7 @@ A self-hosted planner for one person, a couple, a family or a team: shared calen
 
 **[Live demo](https://kkamilll.github.io/daySchedule/)** - sample data, runs entirely in your browser, no account needed.
 
-![DaySchedule, day view](docs/screenshot.png)
+![daySchedule, day view](docs/screenshot.png)
 
 ## Features
 

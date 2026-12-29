@@ -55,7 +55,7 @@ async function startApp(extraEnv = {}) {
     await new Promise((resolve, reject) => {
       const timer = setTimeout(() => reject(new Error('Server did not start within 15 s')), 15000);
       child.stdout.on('data', (chunk) => {
-        if (!String(chunk).includes('DaySchedule')) return;
+        if (!String(chunk).includes('daySchedule')) return;
         clearTimeout(timer);
         resolve();
       });

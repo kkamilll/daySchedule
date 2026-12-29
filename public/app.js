@@ -1467,7 +1467,7 @@ async function downloadCertificate() {
   line(days === 1 ? 'day in a row' : 'days in a row', 550, 700, 48, '#17201b');
   line(`Since ${formatDateTime(active.startDate)}`, 680, 400, 26, '#55625a');
   ctx.textAlign = 'right';
-  ctx.fillText('DaySchedule', 1120, 680);
+  ctx.fillText('daySchedule', 1120, 680);
 
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
   downloadBlob(blob, `${active.name.replace(/[^\p{L}\p{N}]+/gu, '_') || 'streak'}_${days}_days.png`);
@@ -2467,7 +2467,7 @@ document.getElementById('exportSpaceBtn').addEventListener('click', async () => 
   try {
     const backup = await api(`${spaceBase()}/export`);
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
-    downloadBlob(blob, `DaySchedule_${state.spaceId}_${toIso(new Date())}.json`);
+    downloadBlob(blob, `daySchedule_${state.spaceId}_${toIso(new Date())}.json`);
   } catch (err) {
     showToast(err.message, 'error');
   }

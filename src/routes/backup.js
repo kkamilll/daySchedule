@@ -150,7 +150,7 @@ async function backupRoutes({ req, res, store, code, sub, space }) {
       routines
     }, null, 2);
 
-    const fname = `DaySchedule_${code}_${toIsoDate(new Date())}.json`;
+    const fname = `daySchedule_${code}_${toIsoDate(new Date())}.json`;
     res.writeHead(200, headersFor(req, {
       'Content-Type': 'application/json; charset=utf-8',
       'Content-Disposition': `attachment; filename="${fname}"`,
