@@ -354,7 +354,7 @@ async function api(url, opts = {}) {
   const data = await res.json().catch(() => ({}));
   if (res.status === 401 && !url.startsWith('/api/auth/')) {
     showAuthGate();
-    throw new Error('Session expired — please sign in again');
+    throw new Error('Session expired - please sign in again');
   }
   if (!res.ok) throw new Error(data.error || 'Server error');
   return data;
@@ -653,7 +653,7 @@ function renderHeader() {
     const sameYear = a.getFullYear() === b.getFullYear();
     const sameMonth = sameYear && a.getMonth() === b.getMonth();
     const start = `${a.getDate()}${sameMonth ? '' : ` ${MONTHS_SHORT[a.getMonth()]}`}${sameYear ? '' : ` ${a.getFullYear()}`}`;
-    title = `${start} – ${b.getDate()} ${sameMonth ? MONTHS[b.getMonth()] : MONTHS_SHORT[b.getMonth()]} ${b.getFullYear()}`;
+    title = `${start} - ${b.getDate()} ${sameMonth ? MONTHS[b.getMonth()] : MONTHS_SHORT[b.getMonth()]} ${b.getFullYear()}`;
   } else if (state.view === 'month') {
     title = `${MONTHS[c.getMonth()]} ${c.getFullYear()}`;
   } else if (state.view === 'summary') {
@@ -1694,7 +1694,7 @@ function setSpaceTab(tab) {
 function openShareModal() {
   const isOwner = state.currentSpace.role === 'owner';
   document.getElementById('shareCodeSection').hidden = !isOwner;
-  document.getElementById('shareCodeValue').textContent = state.currentSpace.inviteCode || '—';
+  document.getElementById('shareCodeValue').textContent = state.currentSpace.inviteCode || '-';
   document.getElementById('editSpaceForm').hidden = !isOwner;
   document.getElementById('leaveSpaceBtn').hidden = isOwner;
   document.getElementById('demoDataSection').hidden = !isOwner;

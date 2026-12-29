@@ -4,9 +4,9 @@ const { offsetIsoDate } = require('./validation');
 // title (or a sample they have edited) is never treated as sample data.
 const DEMO_ITEMS = [
   { offset: -2, title: 'Morning standup', time: '09:30', color: 'indigo', notes: 'Quick daily team sync', repeat: 'weekdays', done: [-2, -1] },
-  { offset: 0, title: 'Gym — upper body', time: '18:00', color: 'sky', notes: 'Bench press, pull-ups, shoulders', repeat: 'none', done: [] },
+  { offset: 0, title: 'Gym - upper body', time: '18:00', color: 'sky', notes: 'Bench press, pull-ups, shoulders', repeat: 'none', done: [] },
   { offset: 0, title: 'Buy groceries & meal prep', time: '16:30', color: 'emerald', notes: 'Chicken, veggies, oats, fruit', repeat: 'none', done: [0] },
-  { offset: -1, title: 'Read 20 pages', time: '21:30', color: 'default', notes: 'Before bed — no phone', repeat: 'daily', done: [-1] },
+  { offset: -1, title: 'Read 20 pages', time: '21:30', color: 'default', notes: 'Before bed - no phone', repeat: 'daily', done: [-1] },
   { offset: 1, title: 'Dentist appointment', time: '11:00', color: 'rose', notes: 'Annual checkup', repeat: 'none', done: [] },
   { offset: 3, title: 'Review weekly goals', time: '10:00', color: 'amber', notes: 'Plan next week priorities', repeat: 'weekly', done: [] },
   { offset: 6, title: 'Pay rent & utilities', time: '09:00', color: 'amber', notes: 'Monthly transfer', repeat: 'monthly', done: [] }
