@@ -45,7 +45,11 @@ Set these as environment variables or in a `.env` file (see [`.env.example`](.en
 
 ## Hosting
 
-Needs a Node.js server: [Render](https://render.com) with a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster (`render.yaml`) or your own server with SQLite.
+| | Where | Database | What it takes |
+| --- | --- | --- | --- |
+| **Now** | Your computer | SQLite | `npm start` |
+| **Can be** | Render | MongoDB Atlas (free cluster) | connect the repository and set `MONGO_URI` (`render.yaml`) |
+| **Can be** | Own server (VPS) | SQLite or MongoDB Atlas | Node.js, a domain and HTTPS (Caddy or Nginx) |
 
 Step by step: [docs/hosting.md](docs/hosting.md). Open tasks: [TODO.md](TODO.md).
 

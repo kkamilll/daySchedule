@@ -2,11 +2,15 @@
 
 The app needs a running Node.js server, so GitHub Pages, Vercel and Netlify cannot host it.
 
+## Comparison
+
 | | On your computer | Render + MongoDB Atlas | Own server (VPS) |
 | --- | --- | --- | --- |
 | Database | SQLite file | MongoDB Atlas | SQLite file or MongoDB Atlas |
 | Enabled by | empty `MONGO_URI` | `MONGO_URI` set | either |
 | HTTPS | not needed | provided | Caddy or Nginx |
+
+Switching between SQLite (`dayschedule.db`, path in `DB_PATH`) and MongoDB needs no code changes, only `MONGO_URI`. SQLite is enough for one copy of the app on a server with a permanent disk.
 
 Render's free plan has no permanent disk, so an SQLite file would disappear after a restart.
 
